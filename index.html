@@ -1,1191 +1,1365 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>黔茶云 - 贵州茶·干净茶·天下联</title>
-    <!-- 引入Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入中文字体 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <!-- 引入Font Awesome图标 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- 自定义Tailwind配置 -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#3A8C6E', // 潭水绿 主色调
-                        secondary: '#E6F2E6', // 莲白 辅助主色
-                        gold: '#D4AF37', // 鎏金 点缀色
-                        brown: '#8B6E4E', // 大地棕 辅助色
-                        ink: '#333333', // 墨黑 文字主色
-                        rice: '#F8F7F4', // 米白 背景色
-                    },
-                    fontFamily: {
-                        calligraphy: ['"Ma Shan Zheng"', 'cursive'], // 书法标题字体
-                        sans: ['"Noto Sans SC"', 'sans-serif'], // 正文字体
-                    },
-                }
-            }
-        }
-    </script>
-    <!-- 自定义样式与动画 -->
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .content-auto {
-                content-visibility: auto;
-            }
-            .tea-shadow {
-                box-shadow: 0 10px 30px rgba(58, 140, 110, 0.1);
-            }
-            /* 优化导航切换的过渡，更流畅 */
-            .tea-smooth-transition {
-                transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-            .text-balance {
-                text-wrap: balance;
-            }
-            /* 导航下划线动效 */
-            .nav-link {
-                position: relative;
-            }
-            .nav-link::after {
-                content: '';
-                position: absolute;
-                bottom: -4px;
-                left: 0;
-                width: 0;
-                height: 2px;
-                background-color: #3A8C6E;
-                transition: width 0.3s ease;
-            }
-            .nav-link:hover::after {
-                width: 100%;
-            }
-        }
-        /* 茶叶舒展动画 */
-        @keyframes teaUnfold {
-            0% {
-                opacity: 0;
-                transform: translateY(20px) scale(0.95);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        .tea-animate {
-            animation: teaUnfold 0.8s ease forwards;
-        }
-        .tea-animate-delay-1 {
-            animation: teaUnfold 0.8s ease 0.2s forwards;
-            opacity: 0;
-        }
-        .tea-animate-delay-2 {
-            animation: teaUnfold 0.8s ease 0.4s forwards;
-            opacity: 0;
-        }
-        /* 数字滚动动画 */
-        @keyframes countUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .count-animate {
-            animation: countUp 0.6s ease forwards;
-        }
-        /* 滚动条美化 */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--tw-color-rice);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--tw-color-primary);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #2d6f58;
-        }
-        /* 锚点偏移修复 */
-        section[id], div[id] {
-            scroll-margin-top: 80px;
-        }
-        #home {
-            scroll-margin-top: 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黔茶云 · 云锦黔茶｜贵州茶 · 干净茶 · 天下联</title>
+<meta name="description" content="黔茶云 · 云锦黔茶——贵州云端茶产业。依托贵州700万亩茶园资源，以茶产业+科技为核心，打造从茶园到茶杯的全产业链数字化智能平台。">
+<meta name="theme-color" content="#123A2E">
+<link rel="icon" type="image/png" href="assets/img/logo-symbol.png">
+<style>
+:root{
+  --g900:#123A2E; --g800:#184A39; --g700:#1F5B47; --g600:#2C7259; --g500:#3A8C6E;
+  --gold:#C3A05A; --gold-soft:#E6D2A8; --cream:#F6F2E8; --cream-2:#EFE8D9;
+  --paper:#FFFDF8; --white:#ffffff; --ink:#1B2722; --muted:#61716A;
+  --line:rgba(27,39,34,.11); --line-light:rgba(255,255,255,.16);
+  --radius:16px; --radius-sm:10px; --shadow:0 18px 50px -20px rgba(18,58,46,.28);
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --font-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --container:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p{margin:0}
+::selection{background:var(--gold);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.container{width:min(100% - 48px,var(--container));margin-inline:auto}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:999;background:var(--g800);color:#fff;padding:10px 16px;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* ---------- Header ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:60;height:76px;display:flex;align-items:center;background:rgba(246,242,232,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:height .35s,background .35s,border-color .35s,box-shadow .35s}
+.site-header.scrolled{height:66px;background:rgba(255,253,248,.94);border-bottom-color:var(--line);box-shadow:0 8px 30px -20px rgba(18,58,46,.35)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-family:var(--font-serif);font-size:24px;letter-spacing:.12em;color:var(--g800);font-weight:700}
+.brand-text small{font-size:9px;letter-spacing:.24em;color:var(--muted);margin-top:4px}
+.main-nav{display:flex;align-items:center;gap:clamp(18px,2.3vw,34px)}
+.main-nav a{position:relative;font-size:15px;color:var(--ink);letter-spacing:.03em;padding:6px 0;transition:color .25s;white-space:nowrap}
+.main-nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--g600);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.main-nav a:hover,.main-nav a.active{color:var(--g700)}
+.main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+.header-actions{display:flex;align-items:center;gap:12px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 28px;border-radius:999px;font-size:15px;letter-spacing:.06em;transition:transform .3s,background .3s,color .3s,border-color .3s,box-shadow .3s;will-change:transform}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--g700);color:#fff;box-shadow:0 12px 28px -14px rgba(18,58,46,.7)}
+.btn-primary:hover{background:var(--g600)}
+.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.btn-outline{border:1px solid var(--g700);color:var(--g700);padding:10px 20px;font-size:14px}
+.btn-outline:hover{background:var(--g700);color:#fff}
+.menu-btn{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--g800)}
+
+/* mobile drawer */
+.mobile-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(320px,84vw);background:var(--paper);z-index:80;padding:96px 30px 36px;display:flex;flex-direction:column;gap:4px;transform:translateX(105%);transition:transform .42s cubic-bezier(.22,.61,.36,1);box-shadow:-20px 0 60px -30px rgba(0,0,0,.4);visibility:hidden}
+.mobile-drawer.open{transform:none;visibility:visible}
+.mobile-drawer a.nav-item{padding:14px 4px;border-bottom:1px solid var(--line);font-size:17px;font-family:var(--font-serif);letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+.mobile-drawer a.nav-item span{color:var(--gold);font-size:12px;font-family:var(--font-sans);letter-spacing:.1em}
+.drawer-foot{margin-top:auto;font-size:13px;color:var(--muted);line-height:1.9}
+.drawer-mask{position:fixed;inset:0;background:rgba(10,25,20,.5);z-index:70;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.drawer-mask.show{opacity:1;visibility:visible}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;padding:140px 0 96px;display:flex;align-items:center;color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(98deg,rgba(8,28,22,.9) 0%,rgba(10,35,27,.74) 42%,rgba(12,40,31,.30) 100%)}
+.hero-content{position:relative;max-width:820px}
+.eyebrow{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%;gap:6px 10px;font-size:13px;line-height:1.6;letter-spacing:.14em;color:var(--gold-soft);border:1px solid rgba(230,210,168,.4);background:rgba(255,255,255,.06);padding:8px 18px;border-radius:22px;margin-bottom:30px;backdrop-filter:blur(4px)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(195,160,90,.25)}
+.hero h1{font-family:var(--font-serif);font-weight:700;font-size:clamp(3rem,7.4vw,5.8rem);line-height:1.14;letter-spacing:.04em;margin-bottom:28px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero h1 em{font-style:normal;color:var(--gold-soft);position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.06em;height:.08em;background:linear-gradient(90deg,var(--gold),transparent);opacity:.7}
+.hero-desc{font-size:clamp(1rem,1.4vw,1.15rem);color:rgba(255,255,255,.82);max-width:600px;line-height:1.95;margin-bottom:38px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);max-width:760px}
+.hero-badges li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:rgba(255,255,255,.78);letter-spacing:.04em}
+.hero-badges li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.hero-side{position:absolute;right:34px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--font-serif);letter-spacing:.4em;font-size:14px;color:rgba(230,210,168,.7);display:flex;align-items:center;gap:20px}
+.hero-side::before{content:"";width:1px;height:64px;background:linear-gradient(var(--gold),transparent)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:1px solid rgba(255,255,255,.4);border-radius:14px;display:flex;justify-content:center;padding-top:8px}
+.scroll-hint span{width:3px;height:7px;border-radius:2px;background:var(--gold-soft);animation:scrollDot 1.8s infinite}
+@keyframes scrollDot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+/* ---------- Stats ---------- */
+.stats{background:var(--g900);color:#fff;padding:38px 0;position:relative}
+.stats::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.65}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;padding:8px 16px;border-left:1px solid rgba(255,255,255,.12)}
+.stat:first-child{border-left:0}
+.stat strong{display:block;font-family:var(--font-serif);font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.1;color:var(--gold-soft);letter-spacing:.02em}
+.stat span{display:block;margin-top:8px;font-size:13.5px;letter-spacing:.1em;color:rgba(255,255,255,.68)}
+
+/* ---------- Shared section ---------- */
+.section{padding:clamp(72px,8.5vw,116px) 0;position:relative}
+.section-cream{background:var(--cream)}
+.section-paper{background:var(--paper)}
+.section-dark{background:var(--g900);color:#fff}
+.section-head{max-width:680px;margin:0 auto 56px;text-align:center}
+.section-head.left{text-align:left;margin-inline:0}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.section-head h2{font-family:var(--font-serif);font-size:clamp(1.9rem,3.7vw,2.85rem);line-height:1.3;letter-spacing:.06em;color:var(--g800);font-weight:700}
+.section-dark .section-head h2{color:#fff}
+.section-head p{margin-top:16px;color:var(--muted);font-size:15.5px;line-height:1.9}
+.section-dark .section-head p{color:rgba(255,255,255,.65)}
+.section-head .rule{width:44px;height:2px;background:var(--gold);margin:20px auto 0;border-radius:2px}
+.section-head.left .rule{margin-inline:0}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);transition-delay:var(--delay,0s)}
+.reveal.in-view{opacity:1;transform:none}
+
+/* ---------- Advantages ---------- */
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.adv-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:38px 32px 34px;overflow:hidden;transition:transform .4s,box-shadow .4s,border-color .4s}
+.adv-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(195,160,90,.5)}
+.adv-num{position:absolute;right:24px;top:18px;font-family:var(--font-serif);font-size:56px;line-height:1;color:rgba(31,91,71,.08);font-weight:700}
+.adv-icon{width:54px;height:54px;border-radius:14px;background:var(--cream);color:var(--g700);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px}
+.adv-card h3{font-family:var(--font-serif);font-size:21px;letter-spacing:.05em;color:var(--g800);margin-bottom:12px}
+.adv-card p{color:var(--muted);font-size:14.5px;line-height:1.9}
+.adv-card::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,var(--g600),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.adv-card:hover::after{transform:scaleX(1)}
+
+/* ---------- Products ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-26px 0 42px}
+.filter-btn{padding:9px 22px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--muted);background:#fff;transition:all .28s;letter-spacing:.04em}
+.filter-btn:hover{border-color:var(--g600);color:var(--g700)}
+.filter-btn.active{background:var(--g700);border-color:var(--g700);color:#fff;box-shadow:0 10px 22px -14px rgba(18,58,46,.7)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s,border-color .4s}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(195,160,90,.45)}
+.product-card.is-hidden{display:none}
+.product-media{position:relative;aspect-ratio:4/3;background:#F3EEE3;overflow:hidden;cursor:zoom-in}
+.product-media img{width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.product-card:hover .product-media img{transform:scale(1.045)}
+.product-tag{position:absolute;left:14px;top:14px;background:rgba(18,58,46,.86);color:#fff;font-size:11.5px;letter-spacing:.1em;padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.product-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.product-body .cat{font-size:11.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px}
+.product-body h3{font-family:var(--font-serif);font-size:20px;letter-spacing:.04em;color:var(--g800);margin-bottom:8px}
+.product-body p{font-size:13.8px;line-height:1.8;color:var(--muted);margin-bottom:16px}
+.product-chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:11.5px;color:var(--g700);background:var(--cream);border:1px solid rgba(31,91,71,.12);padding:4px 10px;border-radius:999px}
+.grid-note{margin-top:26px;text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:.03em}
+.empty-tip{display:none;text-align:center;padding:40px 0;color:var(--muted)}
+
+/* ---------- Portfolio ---------- */
+.portfolio-grid{columns:4;column-gap:18px}
+.work{break-inside:avoid;margin-bottom:18px;position:relative;border-radius:12px;overflow:hidden;cursor:zoom-in;display:block;width:100%;background:#0d2b22;border:1px solid rgba(255,255,255,.08);padding:0;text-align:left}
+.work img{width:100%;height:auto;transition:transform .9s cubic-bezier(.22,.61,.36,1);opacity:.96}
+.work:hover img{transform:scale(1.05)}
+.work-cap{position:absolute;inset:auto 0 0 0;padding:42px 18px 16px;background:linear-gradient(transparent,rgba(6,22,17,.92));display:flex;align-items:flex-end;justify-content:space-between;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.work:hover .work-cap,.work:focus-visible .work-cap{opacity:1;transform:none}
+.work-cap strong{font-family:var(--font-serif);font-size:16px;font-weight:600;letter-spacing:.06em;color:#fff;line-height:1.4}
+.work-cap span{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--gold-soft);margin-bottom:3px}
+.work-cap .icon{color:var(--gold-soft);flex:none}
+.portfolio-foot{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;color:rgba(255,255,255,.62);font-size:13px}
+.portfolio-foot .tagline{display:flex;align-items:center;gap:10px}
+.portfolio-foot .tagline i{width:6px;height:6px;background:var(--gold);border-radius:50%;display:inline-block}
+
+/* ---------- Culture ---------- */
+.culture-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,5vw,68px);align-items:center}
+.culture-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.culture-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 22px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.culture-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(195,160,90,.45)}
+.cc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--g700)}
+.cc-top .icon{font-size:20px;width:22px;height:22px}
+.cc-top span{font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.culture-card h3{font-family:var(--font-serif);font-size:17px;line-height:1.55;color:var(--g800);margin-bottom:8px;letter-spacing:.03em}
+.culture-card p{font-size:13.5px;line-height:1.8;color:var(--muted)}
+.media-note{margin-top:26px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(195,160,90,.08);border-radius:0 10px 10px 0;font-size:13px;color:var(--muted);line-height:1.9}
+.media-note strong{color:var(--g800);font-weight:600}
+.culture-visual{position:relative}
+.culture-visual .frame{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.culture-visual .frame img{width:100%;height:100%;object-fit:cover}
+.culture-visual::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(195,160,90,.55);border-radius:20px;z-index:-1}
+.visual-caption{position:absolute;left:22px;right:22px;bottom:22px;background:rgba(255,253,248,.93);backdrop-filter:blur(8px);border-radius:14px;padding:18px 22px;box-shadow:0 16px 36px -18px rgba(0,0,0,.4)}
+.visual-caption strong{display:block;font-family:var(--font-serif);font-size:18px;color:var(--g800);letter-spacing:.05em;margin-bottom:4px}
+.visual-caption span{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+
+/* ---------- Smart tea ---------- */
+.smart-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,64px);align-items:center}
+.smart-visual{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.smart-visual img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+.smart-visual:hover img{transform:scale(1.04)}
+.smart-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,28,22,.72))}
+.smart-caption{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;color:#fff;display:flex;align-items:center;gap:10px;font-size:13.5px;letter-spacing:.05em}
+.smart-caption .icon{color:var(--gold-soft)}
+.smart-list{display:flex;flex-direction:column;gap:0;margin-top:30px}
+.smart-item{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.smart-item:last-child{border-bottom:1px solid var(--line)}
+.smart-ic{width:48px;height:48px;border-radius:12px;background:var(--cream);color:var(--g700);display:flex;align-items:center;justify-content:center;flex:none;font-size:22px}
+.smart-item h3{font-family:var(--font-serif);font-size:19px;color:var(--g800);letter-spacing:.04em;margin-bottom:6px}
+.smart-item p{font-size:14px;color:var(--muted);line-height:1.85}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pill{font-size:12px;letter-spacing:.06em;color:var(--g700);border:1px solid rgba(31,91,71,.22);padding:5px 13px;border-radius:999px;background:rgba(31,91,71,.04)}
+
+/* ---------- Achievements ---------- */
+.sub-head{display:flex;align-items:center;gap:16px;margin:0 0 28px}
+.sub-head h3{font-family:var(--font-serif);font-size:22px;letter-spacing:.08em;color:var(--g800);white-space:nowrap;font-weight:700}
+.sub-head::after{content:"";height:1px;flex:1;background:var(--line)}
+.sub-head .badge{font-size:11px;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(195,160,90,.5);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.honor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:64px}
+.honor-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s,border-color .4s}
+.honor-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(195,160,90,.5)}
+.honor-media{position:relative;height:320px;background:#EFE9DC;display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-in;overflow:hidden}
+.honor-media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 12px 30px -12px rgba(40,28,10,.4);border-radius:3px;transition:transform .6s}
+.honor-card:hover .honor-media img{transform:scale(1.035)}
+.honor-badge{position:absolute;left:14px;top:14px;background:var(--g800);color:var(--gold-soft);font-size:11.5px;letter-spacing:.12em;padding:5px 12px;border-radius:999px;z-index:2}
+.honor-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.honor-body h4{font-family:var(--font-serif);font-size:19px;line-height:1.55;color:var(--g800);letter-spacing:.03em;margin-bottom:8px}
+.honor-body .proj{font-size:13.5px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.honor-meta{margin-top:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.05em;padding-top:12px;border-top:1px dashed var(--line)}
+.honor-meta .level{color:var(--gold);font-weight:600;letter-spacing:.1em}
+
+.two-panels{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:64px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 32px 28px;display:flex;flex-direction:column}
+.panel-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.panel-head .ic{width:42px;height:42px;border-radius:11px;background:var(--cream);color:var(--g700);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.panel-head h3{font-family:var(--font-serif);font-size:20px;letter-spacing:.04em;color:var(--g800)}
+.panel-head span{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--gold);margin-top:2px}
+.patent-list{display:flex;flex-direction:column}
+.patent-item{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.patent-item:first-child{border-top:0;padding-top:2px}
+.patent-no{font-family:var(--font-serif);font-size:14px;color:var(--gold);flex:none;padding-top:2px;letter-spacing:.05em}
+.patent-item h4{font-size:15px;font-weight:600;line-height:1.7;color:var(--ink);margin-bottom:4px}
+.patent-item small{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.feed-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feed-item{background:var(--cream);border-radius:12px;padding:16px 16px 14px;border:1px solid rgba(31,91,71,.08);transition:border-color .3s,transform .3s}
+.feed-item:hover{border-color:rgba(195,160,90,.5);transform:translateY(-2px)}
+.feed-item .ic{color:var(--g600);margin-bottom:8px}
+.feed-item strong{display:block;font-size:14.5px;color:var(--g800);line-height:1.5;margin-bottom:3px}
+.feed-item span{font-size:12px;color:var(--muted)}
+.panel-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.panel-foot p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.link-arrow{display:inline-flex;align-items:center;gap:7px;color:var(--g700);font-size:13.5px;font-weight:600;letter-spacing:.04em;border-bottom:1px solid rgba(31,91,71,.3);padding-bottom:3px;transition:color .3s,border-color .3s}
+.link-arrow:hover{color:var(--gold);border-color:var(--gold)}
+
+.team-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+.team-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s}
+.team-card:hover{border-color:rgba(195,160,90,.5);box-shadow:var(--shadow)}
+.team-top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(140deg,var(--g700),var(--g500));color:#fff;font-family:var(--font-serif);font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 24px -10px rgba(18,58,46,.6)}
+.avatar.alt{background:linear-gradient(140deg,#8C5B3F,#C3A05A)}
+.team-top h4{font-family:var(--font-serif);font-size:21px;color:var(--g800);letter-spacing:.05em}
+.team-top span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em}
+.team-role{display:inline-block;font-size:11.5px;color:var(--gold);letter-spacing:.12em;border:1px solid rgba(195,160,90,.45);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.team-card p{font-size:14px;color:var(--muted);line-height:1.95;margin-bottom:16px}
+.team-card p strong{color:var(--g800);font-weight:600}
+.team-tags{display:flex;flex-wrap:wrap;gap:8px}
+.team-stats{display:flex;gap:22px;margin:16px 0 18px;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.team-stats div strong{display:block;font-family:var(--font-serif);font-size:22px;color:var(--g700);line-height:1.2}
+.team-stats div span{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,5vw,64px);align-items:center;margin-bottom:54px}
+.about-text p{color:var(--muted);font-size:15px;line-height:2;margin-bottom:16px}
+.about-text p strong{color:var(--g800);font-weight:600}
+.about-checks{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:24px}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink)}
+.check-item .icon{color:var(--g600);width:18px;height:18px;margin-top:4px}
+.about-visual{position:relative}
+.brand-card{background:var(--cream);border-radius:20px;padding:38px 34px;text-align:center;border:1px solid rgba(195,160,90,.28);position:relative;overflow:hidden}
+.brand-card::before{content:"";position:absolute;inset:14px;border:1px solid rgba(195,160,90,.3);border-radius:12px;pointer-events:none}
+.brand-card img{width:min(230px,68%);margin:0 auto 20px;border-radius:14px;mix-blend-mode:multiply}
+.brand-card h3{font-family:var(--font-serif);font-size:24px;letter-spacing:.14em;color:var(--g800);margin-bottom:6px}
+.brand-card p{font-size:13px;color:var(--muted);letter-spacing:.08em;line-height:1.9}
+.brand-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.about-visual .stamp{position:absolute;right:-10px;top:-14px;width:82px;height:82px;border-radius:50%;background:var(--g800);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-serif);font-size:12px;line-height:1.4;letter-spacing:.08em;transform:rotate(8deg);box-shadow:0 12px 26px -12px rgba(18,58,46,.7);border:2px solid rgba(230,210,168,.35)}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.strategy-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative}
+.strategy-item:hover{transform:translateY(-4px);border-color:rgba(195,160,90,.5);box-shadow:var(--shadow)}
+.strategy-item .stage{font-size:11.5px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.strategy-item h4{font-family:var(--font-serif);font-size:19px;color:var(--g800);letter-spacing:.05em;margin-bottom:10px}
+.strategy-item p{font-size:13.8px;color:var(--muted);line-height:1.9}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#0D2B22;color:#fff;padding:70px 0 26px;position:relative}
+.site-footer::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.footer-grid{display:grid;grid-template-columns:1.35fr .8fr .8fr 1.1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+.f-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.f-brand .logo-wrap{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}
+.f-brand .logo-wrap img{width:100%;height:100%;object-fit:contain}
+.f-brand strong{font-family:var(--font-serif);font-size:22px;letter-spacing:.14em;display:block;line-height:1.2}
+.f-brand small{font-size:9px;letter-spacing:.24em;color:var(--gold-soft);display:block;margin-top:3px}
+.footer-brand p{font-size:13.5px;color:rgba(255,255,255,.6);line-height:1.95;max-width:320px}
+.f-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.f-badges span{font-size:11px;letter-spacing:.08em;color:var(--gold-soft);border:1px solid rgba(230,210,168,.28);padding:3px 10px;border-radius:999px}
+.site-footer h4{font-family:var(--font-serif);font-size:16px;letter-spacing:.1em;margin-bottom:18px;color:#fff;display:flex;align-items:center;gap:9px}
+.site-footer h4::before{content:"";width:16px;height:1px;background:var(--gold)}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:13.5px;color:rgba(255,255,255,.62);transition:color .25s,padding-left .25s}
+.footer-links a:hover{color:var(--gold-soft);padding-left:4px}
+.footer-contact li{display:flex;gap:10px;font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.8;margin-bottom:12px}
+.footer-contact .icon{color:var(--gold);width:16px;height:16px;margin-top:4px}
+.footer-bottom{padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.03em}
+
+/* ---------- Floating buttons & chat ---------- */
+.to-top{position:fixed;left:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--g800);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.55);z-index:45;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s,background .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--gold)}
+.chat-fab{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:var(--g700);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -12px rgba(18,58,46,.75);z-index:55;transition:transform .3s,background .3s}
+.chat-fab:hover{transform:translateY(-3px);background:var(--g600)}
+.chat-fab .icon{width:24px;height:24px}
+.chat-fab .ping{position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--paper)}
+.chat-panel{position:fixed;right:22px;bottom:90px;width:min(360px,calc(100vw - 32px));height:min(500px,calc(100dvh - 130px));background:#fff;border-radius:18px;box-shadow:0 30px 70px -22px rgba(10,30,24,.5);z-index:56;display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.98);transform-origin:bottom right;transition:opacity .28s,transform .28s,visibility .28s;border:1px solid var(--line)}
+.chat-panel.open{opacity:1;visibility:visible;transform:none}
+.chat-head{background:var(--g800);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat-head .bot-ic{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--gold-soft);flex:none}
+.chat-head strong{display:block;font-size:14.5px;letter-spacing:.04em}
+.chat-head small{display:block;font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+.chat-close{margin-left:auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8);transition:background .25s}
+.chat-close:hover{background:rgba(255,255,255,.12)}
+.chat-body{flex:1;overflow-y:auto;padding:16px;background:#F8F5EE;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:8px;max-width:88%}
+.msg .m-ic{width:28px;height:28px;border-radius:50%;background:rgba(31,91,71,.1);color:var(--g700);display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.msg .bubble{background:#fff;border-radius:3px 14px 14px 14px;padding:10px 13px;font-size:13.5px;line-height:1.75;color:var(--ink);box-shadow:0 4px 14px -10px rgba(0,0,0,.25)}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg.user .bubble{background:var(--g700);color:#fff;border-radius:14px 3px 14px 14px}
+.msg.user .m-ic{background:rgba(195,160,90,.18);color:#8a6a2c}
+.chat-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.chat-chips button{font-size:12px;color:var(--g700);border:1px solid rgba(31,91,71,.22);background:#fff;padding:5px 11px;border-radius:999px;transition:all .25s}
+.chat-chips button:hover{background:var(--g700);color:#fff;border-color:var(--g700)}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.chat-input input{flex:1;min-width:0;border:1px solid var(--line);background:#F8F5EE;border-radius:999px;padding:9px 15px;font-size:13.5px;outline:none;transition:border-color .25s}
+.chat-input input:focus{border-color:var(--g600);background:#fff}
+.chat-input button{width:38px;height:38px;border-radius:50%;background:var(--g700);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:background .25s}
+.chat-input button:hover{background:var(--g600)}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(6,16,13,.92);display:flex;align-items:center;justify-content:center;padding:26px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lightbox.open{opacity:1;visibility:visible}
+.lb-inner{position:relative;max-width:min(1100px,94vw);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);background:#fff}
+.lb-cap{color:#fff;font-family:var(--font-serif);font-size:16px;letter-spacing:.06em;text-align:center;line-height:1.6}
+.lb-count{color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.1em}
+.lb-btn{position:fixed;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .25s;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-close{top:22px;right:22px}
+.lb-prev{left:22px;top:50%;transform:translateY(-50%)}
+.lb-next{right:22px;top:50%;transform:translateY(-50%)}
+.lb-btn[hidden]{display:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .main-nav{gap:18px}
+  .main-nav a{font-size:14px}
+  .header-cta{display:none}
+  .portfolio-grid{columns:3}
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:960px){
+  .main-nav{display:none}
+  .menu-btn{display:inline-flex}
+  .culture-grid,.smart-grid,.about-grid,.two-panels{grid-template-columns:1fr}
+  .culture-visual{max-width:520px;margin:0 auto;width:100%}
+  .honor-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto;margin-bottom:54px}
+  .honor-media{height:auto;aspect-ratio:4/3}
+  .team-grid{grid-template-columns:1fr}
+  .about-visual{max-width:480px;margin:0 auto;width:100%}
+  .hero-side{display:none}
+  .portfolio-grid{columns:2}
+}
+@media (max-width:720px){
+  .container{width:min(100% - 36px,var(--container))}
+  .hero{padding-top:120px;min-height:92svh}
+  .hero-badges{gap:10px 20px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:18px 0}
+  .stat:nth-child(3){border-left:0}
+  .adv-grid{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .product-body{padding:16px}
+  .product-body h3{font-size:17px}
+  .product-body p{font-size:12.5px}
+  .culture-cards{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .feed-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-brand{grid-column:1/-1}
+  .honor-media{height:auto;aspect-ratio:1/1}
+  .lb-btn{width:40px;height:40px}
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .lb-close{top:12px;right:12px}
+}
+@media (max-width:520px){
+  .product-grid{grid-template-columns:1fr}
+  .product-media{aspect-ratio:16/10}
+  .portfolio-grid{columns:1}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%}
+  .section{padding:64px 0}
+  .hero h1{font-size:clamp(2.5rem,12vw,3.4rem)}
+  .eyebrow{font-size:11.5px;letter-spacing:.06em;padding:8px 14px;margin-bottom:22px;border-radius:16px}
+  .hero-desc{font-size:14.5px;line-height:1.85;margin-bottom:28px}
+  .hero-badges{gap:10px 16px;margin-top:34px;padding-top:20px}
+  .hero-badges li{font-size:12.5px}
+  .chat-panel{right:12px;bottom:84px}
+  .chat-fab{right:14px;bottom:16px}
+  .to-top{left:14px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
-<body class="bg-rice text-ink font-sans overflow-x-hidden">
-    <!-- 顶部导航栏 - 重构为：首页、产品中心、茶文化、茶园病虫害治理、关于我们 -->
-    <header id="navbar" class="fixed w-full top-0 z-50 tea-smooth-transition bg-rice/90 backdrop-blur-md border-b border-primary/10">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#home" class="flex items-center gap-2">
-                    <i class="fa-solid fa-leaf text-primary text-2xl"></i>
-                    <span class="font-calligraphy text-3xl text-primary">黔茶云</span>
-                </a>
-                <!-- PC端导航 - 新增导航下划线动效 -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#home" class="font-medium hover:text-primary nav-link">首页</a>
-                    <a href="#product" class="font-medium hover:text-primary nav-link">产品中心</a>
-                    <a href="#culture" class="font-medium hover:text-primary nav-link">茶文化</a>
-                    <a href="#pest-control" class="font-medium hover:text-primary nav-link">茶园病虫害治理</a>
-                    <a href="#about" class="font-medium hover:text-primary nav-link">关于我们</a>
-                </nav>
-                <!-- 功能按钮区 -->
-                <div class="flex items-center gap-4">
-                    <a href="#cart" class="relative p-2 hover:text-primary tea-smooth-transition" id="cartIcon">
-                        <i class="fa-solid fa-shopping-cart text-xl"></i>
-                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-primary text-white text-xs rounded-full flex items-center justify-center" id="cartCount">0</span>
-                    </a>
-                    <a href="#user" class="p-2 hover:text-primary tea-smooth-transition hidden md:block">
-                        <i class="fa-solid fa-user text-xl"></i>
-                    </a>
-                    <!-- 移动端汉堡菜单 -->
-                    <button id="menuBtn" class="md:hidden p-2 text-xl">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- 移动端下拉菜单 - 优化过渡时间 -->
-        <div id="mobileMenu" class="md:hidden h-0 overflow-hidden tea-smooth-transition bg-rice">
-            <div class="container mx-auto px-4 py-4 flex flex-col gap-4">
-                <a href="#home" class="py-2 border-b border-gray-100 hover:text-primary tea-smooth-transition">首页</a>
-                <a href="#product" class="py-2 border-b border-gray-100 hover:text-primary tea-smooth-transition">产品中心</a>
-                <a href="#culture" class="py-2 border-b border-gray-100 hover:text-primary tea-smooth-transition">茶文化</a>
-                <a href="#pest-control" class="py-2 border-b border-gray-100 hover:text-primary tea-smooth-transition">茶园病虫害治理</a>
-                <a href="#about" class="py-2 border-b border-gray-100 hover:text-primary tea-smooth-transition">关于我们</a>
-                <a href="#user" class="py-2 border-b border-gray-100 hover:text-primary tea-smooth-transition">个人中心</a>
-            </div>
-        </div>
-    </header>
-    <!-- 英雄区 Banner -->
-    <section id="home" class="pt-20 relative h-[90vh] min-h-[600px] flex items-center overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <img src="images/home-bg.jpg" alt="贵州茶园全景" class="w-full h-full object-cover brightness-75">
-            <div class="absolute inset-0 bg-gradient-to-r from-ink/70 to-primary/30"></div>
-        </div>
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="max-w-2xl tea-animate">
-                <p class="text-gold font-medium mb-4 tracking-wider">贵州茶 · 干净茶 · 天下联</p>
-                <h1 class="font-calligraphy text-[clamp(2.5rem,8vw,5rem)] text-white leading-tight mb-6">
-                    让每一片茶叶<br>都拥有智慧
-                </h1>
-                <p class="text-white/90 text-lg md:text-xl mb-8 max-w-xl text-balance">
-                    依托贵州700万亩茶园核心资源，以茶产业+科技为核心，打造从茶园到茶杯的全产业链数字化智能平台
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#product" class="px-8 py-3 bg-primary text-white rounded-full hover:bg-primary/90 tea-shadow tea-smooth-transition">
-                        甄选好茶
-                    </a>
-                    <a href="#culture" class="px-8 py-3 bg-transparent border border-white text-white rounded-full hover:bg-white/10 tea-smooth-transition">
-                        了解茶文化
-                    </a>
-                </div>
-            </div>
-        </div>
-        <!-- 装饰动画 -->
-        <div class="absolute top-1/4 right-1/4 opacity-20 animate-pulse hidden lg:block">
-            <i class="fa-solid fa-leaf text-white text-6xl -rotate-12"></i>
-        </div>
-        <div class="absolute bottom-1/3 right-1/3 opacity-20 animate-pulse delay-700 hidden lg:block">
-            <i class="fa-solid fa-leaf text-white text-4xl rotate-45"></i>
-        </div>
-    </section>
-    <!-- 品牌核心优势 -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="text-center mb-12 tea-animate-delay-1">
-                <h2 class="font-calligraphy text-[clamp(1.8rem,5vw,3rem)] text-primary mb-4">品牌核心优势</h2>
-                <p class="text-ink/60 max-w-2xl mx-auto">以科技赋能传统茶产业，打造贵州茶产业现代化标杆</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-8 rounded-2xl bg-rice tea-shadow hover:-translate-y-2 tea-smooth-transition tea-animate-delay-1">
-                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary text-2xl mb-6">
-                        <i class="fa-solid fa-database"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">贵州大数据中心支撑</h3>
-                    <p class="text-ink/70 leading-relaxed">
-                        依托中国南方数据中心示范基地强大算力，实现从茶园到茶杯的全程数字化管理与溯源
-                    </p>
-                </div>
-                <div class="p-8 rounded-2xl bg-rice tea-shadow hover:-translate-y-2 tea-smooth-transition tea-animate-delay-2">
-                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary text-2xl mb-6">
-                        <i class="fa-solid fa-mountain-sun"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">中国第一产茶区资源</h3>
-                    <p class="text-ink/70 leading-relaxed">
-                        坐拥贵州700万亩核心茶园资源，2024年综合产值突破900亿元，源头直供正宗贵州好茶
-                    </p>
-                </div>
-                <div class="p-8 rounded-2xl bg-rice tea-shadow hover:-translate-y-2 tea-smooth-transition tea-animate-delay-2">
-                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary text-2xl mb-6">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">产研学一体化创新</h3>
-                    <p class="text-ink/70 leading-relaxed">
-                        联合贵州大学茶学院等科研机构，创新发酵技术实现夏秋茶价值升级，构建黔茶数字创新联盟
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 六大茶类分类 -->
-    <section id="product" class="py-16 bg-secondary/30">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="text-center mb-12">
-                <h2 class="font-calligraphy text-[clamp(1.8rem,5vw,3rem)] text-primary mb-4">六大茶类 全品类覆盖</h2>
-                <p class="text-ink/60 max-w-2xl mx-auto">甄选贵州核心产区好茶，每一片茶叶都源自生态茶园，干净纯粹</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
-                <!-- 绿茶 -->
-                <a href="#" class="group">
-                    <div class="aspect-square rounded-2xl overflow-hidden mb-3 relative">
-                        <img src="images/tea-green.jpg" alt="绿茶" class="w-full h-full object-cover group-hover:scale-110 tea-smooth-transition">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"></div>
-                        <h3 class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white font-bold text-xl w-full text-center">绿茶</h3>
-                    </div>
-                </a>
-                <!-- 红茶 -->
-                <a href="#" class="group">
-                    <div class="aspect-square rounded-2xl overflow-hidden mb-3 relative">
-                        <img src="images/tea-black.jpg" alt="红茶" class="w-full h-full object-cover group-hover:scale-110 tea-smooth-transition">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"></div>
-                        <h3 class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white font-bold text-xl w-full text-center">红茶</h3>
-                    </div>
-                </a>
-                <!-- 乌龙茶 -->
-                <a href="#" class="group">
-                    <div class="aspect-square rounded-2xl overflow-hidden mb-3 relative">
-                        <img src="images/tea-oolong.jpg" alt="乌龙茶" class="w-full h-full object-cover group-hover:scale-110 tea-smooth-transition">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"></div>
-                        <h3 class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white font-bold text-xl w-full text-center">乌龙茶</h3>
-                    </div>
-                </a>
-                <!-- 白茶 -->
-                <a href="#" class="group">
-                    <div class="aspect-square rounded-2xl overflow-hidden mb-3 relative">
-                        <img src="images/tea-white.jpg" alt="白茶" class="w-full h-full object-cover group-hover:scale-110 tea-smooth-transition">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"></div>
-                        <h3 class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white font-bold text-xl w-full text-center">白茶</h3>
-                    </div>
-                </a>
-                <!-- 黄茶 -->
-                <a href="#" class="group">
-                    <div class="aspect-square rounded-2xl overflow-hidden mb-3 relative">
-                        <img src="images/tea-yellow.jpg" alt="黄茶" class="w-full h-full object-cover group-hover:scale-110 tea-smooth-transition">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"></div>
-                        <h3 class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white font-bold text-xl w-full text-center">黄茶</h3>
-                    </div>
-                </a>
-                <!-- 黑茶 -->
-                <a href="#" class="group">
-                    <div class="aspect-square rounded-2xl overflow-hidden mb-3 relative">
-                        <img src="images/tea-dark.jpg" alt="黑茶" class="w-full h-full object-cover group-hover:scale-110 tea-smooth-transition">
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"></div>
-                        <h3 class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white font-bold text-xl w-full text-center">黑茶</h3>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- 爆款推荐商品 -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
-                <div>
-                    <h2 class="font-calligraphy text-[clamp(1.8rem,5vw,3rem)] text-primary mb-4">黔茶爆款甄选</h2>
-                    <p class="text-ink/60 max-w-xl">源头直供贵州核心产区好茶，都匀毛尖、湄潭翠芽、遵义红等经典茗茶</p>
-                </div>
-                <div class="mt-4 md:mt-0">
-                    <a href="#" class="text-primary font-medium flex items-center gap-2 hover:text-gold tea-smooth-transition">
-                        查看全部 <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- 商品1：明前都匀毛尖 -->
-                <div class="group rounded-2xl overflow-hidden bg-rice tea-shadow hover:-translate-y-2 tea-smooth-transition" data-product-id="1" data-product-name="明前都匀毛尖" data-product-price="198" data-product-image="images/product-douyun.jpg">
-                    <div class="aspect-[4/3] overflow-hidden relative">
-                        <img src="images/product-douyun.jpg" alt="都匀毛尖" class="w-full h-full object-cover group-hover:scale-105 tea-smooth-transition">
-                        <div class="absolute top-3 left-3 bg-primary text-white text-sm px-3 py-1 rounded-full">
-                            爆款推荐
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary tea-smooth-transition">明前都匀毛尖</h3>
-                        <p class="text-ink/60 text-sm mb-4 line-clamp-2">贵州都匀核心产区，2024明前新茶，栗香浓郁，鲜爽回甘</p>
-                        <div class="flex items-end justify-between">
-                            <div>
-                                <p class="text-gold font-bold text-xl">¥198</p>
-                                <p class="text-ink/50 text-sm line-through">¥258</p>
-                            </div>
-                            <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-gold tea-smooth-transition add-to-cart">
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- 商品2：湄潭翠芽 -->
-                <div class="group rounded-2xl overflow-hidden bg-rice tea-shadow hover:-translate-y-2 tea-smooth-transition" data-product-id="2" data-product-name="特级湄潭翠芽" data-product-price="228" data-product-image="images/product-meitan.jpg">
-                    <div class="aspect-[4/3] overflow-hidden relative">
-                        <img src="images/product-meitan.jpg" alt="湄潭翠芽" class="w-full h-full object-cover group-hover:scale-105 tea-smooth-transition">
-                        <div class="absolute top-3 left-3 bg-gold text-white text-sm px-3 py-1 rounded-full">
-                            新品上市
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary tea-smooth-transition">特级湄潭翠芽</h3>
-                        <p class="text-ink/60 text-sm mb-4 line-clamp-2">贵州湄潭核心产区，明前独芽，清香持久，滋味鲜醇</p>
-                        <div class="flex items-end justify-between">
-                            <div>
-                                <p class="text-gold font-bold text-xl">¥228</p>
-                                <p class="text-ink/50 text-sm line-through">¥288</p>
-                            </div>
-                            <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-gold tea-smooth-transition add-to-cart">
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- 商品3：遵义红 -->
-                <div class="group rounded-2xl overflow-hidden bg-rice tea-shadow hover:-translate-y-2 tea-smooth-transition" data-product-id="3" data-product-name="遵义红工夫红茶" data-product-price="168" data-product-image="images/product-zunyi.jpg">
-                    <div class="aspect-[4/3] overflow-hidden relative">
-                        <img src="images/product-zunyi.jpg" alt="遵义红" class="w-full h-full object-cover group-hover:scale-105 tea-smooth-transition">
-                        <div class="absolute top-3 left-3 bg-brown text-white text-sm px-3 py-1 rounded-full">
-                            人气热销
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary tea-smooth-transition">遵义红工夫红茶</h3>
-                        <p class="text-ink/60 text-sm mb-4 line-clamp-2">贵州遵义高原红茶，蜜香浓郁，汤色红艳，口感醇厚甘甜</p>
-                        <div class="flex items-end justify-between">
-                            <div>
-                                <p class="text-gold font-bold text-xl">¥168</p>
-                                <p class="text-ink/50 text-sm line-through">¥218</p>
-                            </div>
-                            <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-gold tea-smooth-transition add-to-cart">
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <!-- 商品4：贵州白毫银针 -->
-                <div class="group rounded-2xl overflow-hidden bg-rice tea-shadow hover:-translate-y-2 tea-smooth-transition" data-product-id="4" data-product-name="贵州白毫银针" data-product-price="368" data-product-image="images/product-baihao.jpg">
-                    <div class="aspect-[4/3] overflow-hidden relative">
-                        <img src="images/product-baihao.jpg" alt="白毫银针" class="w-full h-full object-cover group-hover:scale-105 tea-smooth-transition">
-                        <div class="absolute top-3 left-3 bg-primary/70 text-white text-sm px-3 py-1 rounded-full">
-                            收藏佳品
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary tea-smooth-transition">贵州白毫银针</h3>
-                        <p class="text-ink/60 text-sm mb-4 line-clamp-2">高海拔生态白茶，单芽肥壮，满披白毫，毫香蜜韵，鲜爽清甜</p>
-                        <div class="flex items-end justify-between">
-                            <div>
-                                <p class="text-gold font-bold text-xl">¥368</p>
-                                <p class="text-ink/50 text-sm line-through">¥468</p>
-                            </div>
-                            <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-gold tea-smooth-transition add-to-cart">
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 茶文化专区 - 替换所有匹配的图片 -->
-    <section id="culture" class="py-16 bg-rice relative overflow-hidden">
-        <div class="absolute -top-20 -right-20 opacity-5 rotate-12 hidden lg:block">
-            <i class="fa-solid fa-leaf text-primary text-[20rem]"></i>
-        </div>
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="text-center mb-12">
-                <h2 class="font-calligraphy text-[clamp(1.8rem,5vw,3rem)] text-primary mb-4">千年茶道 一脉相承</h2>
-                <p class="text-ink/60 max-w-2xl mx-auto">传承中华茶文化精髓，解读茶史、茶道、茶知识，感受东方茶韵之美</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- 主图：茶道演示场景 -->
-                <div class="rounded-2xl overflow-hidden h-[400px] relative group">
-                    <img src="images/culture-main.jpg" alt="茶道文化" class="w-full h-full object-cover group-hover:scale-105 tea-smooth-transition">
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 p-8">
-                        <span class="inline-block px-4 py-1 rounded-full bg-primary/80 text-white text-sm mb-4">茶道文化</span>
-                        <h3 class="text-white text-2xl font-bold mb-3">中国茶道的千年传承与精神内核</h3>
-                        <p class="text-white/80 mb-4 max-w-lg">解读和、敬、清、寂的茶道精神，从茶礼、茶俗、茶艺中感受东方美学</p>
-                        <a href="culture-detail.html" class="inline-flex items-center gap-2 text-white font-medium hover:text-gold tea-smooth-transition">
-                            阅读全文 <i class="fa-solid fa-arrow-right-long"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="flex flex-col gap-6">
-                    <!-- 茶知识：冲泡技巧 -->
-                    <div class="flex gap-4 p-4 rounded-2xl bg-white tea-shadow hover:-translate-x-1 tea-smooth-transition">
-                        <div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
-                            <img src="images/culture-brew.jpg" alt="茶冲泡技巧" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex flex-col justify-center">
-                            <span class="text-primary text-sm font-medium">茶知识</span>
-                            <h4 class="text-lg font-bold mb-1">六大茶类的冲泡技巧与水温把控</h4>
-                            <p class="text-ink/60 text-sm line-clamp-1">不同茶类的冲泡方法，解锁茶叶最佳风味</p>
-                        </div>
-                    </div>
-                    <!-- 茶史：古茶器 -->
-                    <div class="flex gap-4 p-4 rounded-2xl bg-white tea-shadow hover:-translate-x-1 tea-smooth-transition">
-                        <div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
-                            <img src="images/culture-history.jpg" alt="古代茶器" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex flex-col justify-center">
-                            <span class="text-primary text-sm font-medium">茶史溯源</span>
-                            <h4 class="text-lg font-bold mb-1">贵州茶产业的历史渊源与发展历程</h4>
-                            <p class="text-ink/60 text-sm line-clamp-1">从古茶籽化石到中国第一产茶区的跨越</p>
-                        </div>
-                    </div>
-                    <!-- 茶器：紫砂茶具 -->
-                    <div class="flex gap-4 p-4 rounded-2xl bg-white tea-shadow hover:-translate-x-1 tea-smooth-transition">
-                        <div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
-                            <img src="images/culture-tea-set.jpg" alt="紫砂茶具" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex flex-col justify-center">
-                            <span class="text-primary text-sm font-medium">茶器美学</span>
-                            <h4 class="text-lg font-bold mb-1">好茶配好器，不同茶叶适配的茶具选择</h4>
-                            <p class="text-ink/60 text-sm line-clamp-1">紫砂、瓷器、玻璃茶具的特性与使用场景</p>
-                        </div>
-                    </div>
-                    <!-- 茶健康：茶汤特写 -->
-                    <div class="flex gap-4 p-4 rounded-2xl bg-white tea-shadow hover:-translate-x-1 tea-smooth-transition">
-                        <div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
-                            <img src="images/culture-health.jpg" alt="茶汤与健康" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex flex-col justify-center">
-                            <span class="text-primary text-sm font-medium">茶与健康</span>
-                            <h4 class="text-lg font-bold mb-1">茶叶中的营养成分与健康养生功效</h4>
-                            <p class="text-ink/60 text-sm line-clamp-1">科学解读喝茶的养生价值，四季饮茶指南</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 新增：茶园病虫害治理模块 - 更新三个卡片的图片为吻合的真实业务图片 -->
-    <section id="pest-control" class="py-16 bg-secondary/30">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="text-center mb-12">
-                <h2 class="font-calligraphy text-[clamp(1.8rem,5vw,3rem)] text-primary mb-4">茶园病虫害治理</h2>
-                <p class="text-ink/60 max-w-2xl mx-auto">依托大数据与生物技术，实现绿色防控，守护茶园生态与茶叶品质</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- 智能监测预警：真实的茶园物联网监测设备图片 -->
-                <div class="bg-white rounded-2xl overflow-hidden tea-shadow hover:-translate-y-2 tea-smooth-transition">
-                    <div class="aspect-[4/3]">
-                        <img src="images/pest-control-monitor.jpg" alt="智能病虫害监测" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl mb-4">
-                            <i class="fa-solid fa-satellite-dish"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3">智能监测预警</h3>
-                        <p class="text-ink/70 leading-relaxed">
-                            部署物联网监测设备，实时采集茶园温湿度、病虫害基数等数据，通过AI算法提前7-10天预警病虫害风险，实现早发现早防控
-                        </p>
-                    </div>
-                </div>
-                <!-- 绿色生物防治：真实的茶园天敌昆虫（草蛉）图片 -->
-                <div class="bg-white rounded-2xl overflow-hidden tea-shadow hover:-translate-y-2 tea-smooth-transition">
-                    <div class="aspect-[4/3]">
-                        <img src="images/pest-control-bio.jpg" alt="茶园生物防治无人机喷洒生物农药" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl mb-4">
-                            <i class="fa-solid fa-leaf"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3">绿色生物防治</h3>
-                        <p class="text-ink/70 leading-relaxed">
-                            推广天敌昆虫（如瓢虫、捕食螨、草蛉）、生物农药（如苏云金杆菌）等绿色防治技术，减少化学农药使用量80%以上，保障茶叶安全
-                        </p>
-                    </div>
-                </div>
-                <!-- 数字化治理指导：真实的茶农在茶园用手机查看指导的图片 -->
-                <div class="bg-white rounded-2xl overflow-hidden tea-shadow hover:-translate-y-2 tea-smooth-transition">
-                    <div class="aspect-[4/3]">
-                        <img src="images/pest-control-digital.jpg" alt="数字化治理指导" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl mb-4">
-                            <i class="fa-solid fa-laptop-code"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3">数字化治理指导</h3>
-                        <p class="text-ink/70 leading-relaxed">
-                            基于大数据平台为茶农提供定制化治理方案，包括施药时间、用量、方法等，手机端实时查看，精准防控
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="mt-12 text-center">
-                <a href="pest-control.html" class="inline-block px-8 py-3 bg-primary text-white rounded-full hover:bg-primary/90 tea-shadow tea-smooth-transition">
-                    查看完整治理方案 <i class="fa-solid fa-arrow-right ml-2"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- 数据实力展示 -->
-    <section class="py-16 bg-primary text-white">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                <div class="p-6">
-                    <h3 class="font-calligraphy text-[clamp(2rem,5vw,3.5rem)] mb-2 count-animate" id="count1">700</h3>
-                    <p class="text-white/80 text-lg">万亩核心茶园</p>
-                </div>
-                <div class="p-6">
-                    <h3 class="font-calligraphy text-[clamp(2rem,5vw,3.5rem)] mb-2 count-animate" id="count2">900</h3>
-                    <p class="text-white/80 text-lg">亿综合产值</p>
-                </div>
-                <div class="p-6">
-                    <h3 class="font-calligraphy text-[clamp(2rem,5vw,3.5rem)] mb-2 count-animate" id="count3">30+</h3>
-                    <p class="text-white/80 text-lg">合作茶企品牌</p>
-                </div>
-                <div class="p-6">
-                    <h3 class="font-calligraphy text-[clamp(2rem,5vw,3.5rem)] mb-2 count-animate" id="count4">100万+</h3>
-                    <p class="text-white/80 text-lg">用户的信赖之选</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 关于我们 - 更新两张图片为更合理的真实业务图片 -->
-    <section id="about" class="py-20 bg-white">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="text-center mb-12">
-                <h2 class="font-calligraphy text-[clamp(1.8rem,5vw,3rem)] text-primary mb-4">关于黔茶云</h2>
-                <p class="text-ink/60 max-w-2xl mx-auto">干净茶·天下联 — 数字赋能贵州茶产业，让世界品鉴黔茶之韵</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <!-- 公司核心介绍 -->
-                    <div class="bg-secondary/20 p-6 rounded-2xl border-l-4 border-primary">
-                        <h3 class="text-xl font-bold mb-3 text-primary">黔茶云生态有限公司</h3>
-                        <p class="text-ink/80 leading-relaxed text-lg">
-                            总部位于贵阳，LOGO以“绿茶、高山、蓝天”为核心元素，秉承“绿水青山就是金山银山”理念，以数字化技术推动贵州高山绿茶发展，致力于实现“干净黔茶、全球共享”的愿景。
-                        </p>
-                    </div>
-                    <!-- 核心优势提炼 -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-primary text-xl"></i><span class="text-ink/80">夏秋茶苦涩调控技术</span></div>
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-primary text-xl"></i><span class="text-ink/80">贵州大学茶学院技术支撑</span></div>
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-primary text-xl"></i><span class="text-ink/80">茶产业大数据平台</span></div>
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-primary text-xl"></i><span class="text-ink/80">贵州省“十四五”规划重点企业</span></div>
-                    </div>
-                    <!-- 业务核心 -->
-                    <p class="text-ink/70 leading-relaxed">
-                        依托高校科研成果，通过农艺措施、现代生物技术等手段，解决夏秋茶资源浪费问题，降低生产成本，提升茶叶品质。同时建立大数据平台，为茶农提供“专家级”指导，推动茶产业标准化、数字化发展。
-                    </p>
-                </div>
-                <!-- 关于我们的图片：更新为真实的中国企业办公团队+茶园科研专家的图片 -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="rounded-2xl overflow-hidden tea-shadow group">
-                        <img src="images/about-team.jpg" alt="黔茶云团队" class="w-full h-full object-cover group-hover:scale-105 tea-smooth-transition">
-                    </div>
-                    <div class="rounded-2xl overflow-hidden tea-shadow group mt-8">
-                        <img src="images/about-research.jpg" alt="茶园科研指导" class="w-full h-full object-cover group-hover:scale-105 tea-smooth-transition">
-                    </div>
-                </div>
-            </div>
-            <!-- 发展战略 -->
-            <div class="mt-16 bg-rice p-8 rounded-2xl tea-shadow">
-                <h3 class="text-xl font-bold mb-4 text-primary">发展战略</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="p-4 border border-primary/10 rounded-xl hover:border-primary tea-smooth-transition">
-                        <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-rocket text-primary"></i>短期目标</h4>
-                        <p class="text-sm text-ink/70">通过试点茶园推广夏秋茶产品，打开市场，创建企业品牌，实现初期盈利</p>
-                    </div>
-                    <div class="p-4 border border-primary/10 rounded-xl hover:border-primary tea-smooth-transition">
-                        <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-sitemap text-primary"></i>中期规划</h4>
-                        <p class="text-sm text-ink/70">完善大数据平台，覆盖贵州主要茶区，形成“技术+产品+服务”的产业链模式</p>
-                    </div>
-                    <div class="p-4 border border-primary/10 rounded-xl hover:border-primary tea-smooth-transition">
-                        <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-globe text-primary"></i>长期愿景</h4>
-                        <p class="text-sm text-ink/70">推动“世界茶源在贵州”品牌建设，拓展跨境电商业务，让黔茶走向全球</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 页脚 -->
-    <footer class="bg-ink text-white pt-16 pb-8">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-leaf text-gold text-2xl"></i>
-                        <span class="font-calligraphy text-3xl text-white">黔茶云</span>
-                    </div>
-                    <p class="text-white/70 leading-relaxed">
-                        以茶产业+科技为战略核心，依托贵州大数据中心和中国第一产茶区优势，打造贵州茶产业现代化智能平台
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold tea-smooth-transition">
-                            <i class="fa-brands fa-weixin"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold tea-smooth-transition">
-                            <i class="fa-brands fa-weibo"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold tea-smooth-transition">
-                            <i class="fa-brands fa-douyin"></i>
-                        </a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="text-lg font-bold mb-6 border-l-4 border-gold pl-3">快速导航</h4>
-                    <ul class="flex flex-col gap-3">
-                        <li><a href="#home" class="text-white/70 hover:text-gold tea-smooth-transition">首页</a></li>
-                        <li><a href="#product" class="text-white/70 hover:text-gold tea-smooth-transition">产品中心</a></li>
-                        <li><a href="#culture" class="text-white/70 hover:text-gold tea-smooth-transition">茶文化</a></li>
-                        <li><a href="#pest-control" class="text-white/70 hover:text-gold tea-smooth-transition">茶园病虫害治理</a></li>
-                        <li><a href="#about" class="text-white/70 hover:text-gold tea-smooth-transition">关于我们</a></li>
-                        <li><a href="#" class="text-white/70 hover:text-gold tea-smooth-transition">联系我们</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-bold mb-6 border-l-4 border-gold pl-3">客户服务</h4>
-                    <ul class="flex flex-col gap-3">
-                        <li><a href="#" class="text-white/70 hover:text-gold tea-smooth-transition">购物指南</a></li>
-                        <li><a href="#" class="text-white/70 hover:text-gold tea-smooth-transition">支付方式</a></li>
-                        <li><a href="#" class="text-white/70 hover:text-gold tea-smooth-transition">配送说明</a></li>
-                        <li><a href="#" class="text-white/70 hover:text-gold tea-smooth-transition">售后服务</a></li>
-                        <li><a href="#" class="text-white/70 hover:text-gold tea-smooth-transition">会员中心</a></li>
-                        <li><a href="#" class="text-white/70 hover:text-gold tea-smooth-transition">常见问题</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-bold mb-6 border-l-4 border-gold pl-3">联系我们</h4>
-                    <ul class="flex flex-col gap-4">
-                        <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-gold mt-1"></i><span class="text-white/70">贵州省贵阳市大数据中心产业园</span></li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-gold"></i><span class="text-white/70">400-123-4567</span></li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-gold"></i><span class="text-white/70">service@qianchayun.com</span></li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-clock text-gold"></i><span class="text-white/70">周一至周日 9:00-22:00</span></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="border-t border-white/10 pt-8">
-                <div class="flex flex-col md:flex-row justify-between items-center">
-                    <p class="text-white/50 text-sm mb-4 md:mb-0">© 2026 黔茶云生态有限公司 版权所有 | 黔ICP备12345678号</p>
-                    <div class="flex gap-6">
-                        <a href="#" class="text-white/50 text-sm hover:text-white tea-smooth-transition">隐私政策</a>
-                        <a href="#" class="text-white/50 text-sm hover:text-white tea-smooth-transition">服务条款</a>
-                        <a href="#" class="text-white/50 text-sm hover:text-white tea-smooth-transition">网站地图</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- 回到顶部按钮 -->
-    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center tea-shadow opacity-0 invisible tea-smooth-transition z-40">
-        <i class="fa-solid fa-chevron-up"></i>
-    </button>
-    <!-- JavaScript 交互逻辑 - 优化导航切换的流畅度 -->
-    <script>
-        // 移动端菜单切换
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        let menuOpen = false;
-        menuBtn.addEventListener('click', () => {
-            menuOpen = !menuOpen;
-            if (menuOpen) {
-                mobileMenu.style.height = 'auto';
-                menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-            } else {
-                mobileMenu.style.height = '0';
-                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            }
-        });
-        // 导航栏滚动效果
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
-                navbar.classList.add('h-16', 'tea-shadow');
-                navbar.classList.remove('h-20');
-            } else {
-                navbar.classList.remove('h-16', 'tea-shadow');
-                navbar.classList.add('h-20');
-            }
-        });
-        // 回到顶部按钮
-        const backToTop = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTop.classList.remove('opacity-0', 'invisible');
-                backToTop.classList.add('opacity-100', 'visible');
-            } else {
-                backToTop.classList.add('opacity-0', 'invisible');
-                backToTop.classList.remove('opacity-100', 'visible');
-            }
-        });
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-        // 优化锚点滚动的流畅度
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    // 平滑滚动，使用自定义缓动函数
-                    const targetPosition = targetElement.offsetTop - 80;
-                    const startPosition = window.pageYOffset;
-                    const distance = targetPosition - startPosition;
-                    const duration = 800;
-                    let start = null;
-                    function step(timestamp) {
-                        if (!start) start = timestamp;
-                        const progress = Math.min((timestamp - start) / duration, 1);
-                        // easeInOutCubic 缓动，更自然
-                        const easeProgress = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-                        window.scrollTo(0, startPosition + distance * easeProgress);
-                        if (progress < 1) {
-                            window.requestAnimationFrame(step);
-                        }
-                    }
-                    window.requestAnimationFrame(step);
-                    // 关闭移动端菜单
-                    if (menuOpen) {
-                        menuOpen = false;
-                        mobileMenu.style.height = '0';
-                        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-                    }
-                }
-            });
-        });
-        // 滚动动画触发
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('tea-animate');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-    document.querySelectorAll('.tea-animate-delay-1, .tea-animate-delay-2').forEach(el => {
-        observer.observe(el);
-    });
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-    // 购物车功能
-    (function() {
-        // 初始化购物车
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-        const cartCount = document.getElementById('cartCount');
-        
-        // 更新购物车数量显示
-        function updateCartCount() {
-            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-            cartCount.textContent = totalItems;
-            localStorage.setItem('cart', JSON.stringify(cart));
-        }
-        
-        // 添加商品到购物车
-        function addToCart(product) {
-            const existingItem = cart.find(item => item.id === product.id);
-            if (existingItem) {
-                existingItem.quantity += 1;
-            } else {
-                cart.push({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    image: product.image,
-                    quantity: 1
-                });
-            }
-            updateCartCount();
-            showAddToCartMessage();
-        }
-        
-        // 显示添加成功消息
-        function showAddToCartMessage() {
-            const message = document.createElement('div');
-            message.className = 'fixed top-20 right-4 bg-primary text-white px-4 py-2 rounded-lg shadow-lg z-50 tea-smooth-transition';
-            message.textContent = '已添加到购物车';
-            document.body.appendChild(message);
-            
-            setTimeout(() => {
-                message.classList.add('opacity-0');
-                setTimeout(() => {
-                    document.body.removeChild(message);
-                }, 500);
-            }, 2000);
-        }
-        
-        // 为添加到购物车按钮添加事件监听器
-        document.querySelectorAll('.add-to-cart').forEach(button => {
-            button.addEventListener('click', function() {
-                const productElement = this.closest('[data-product-id]');
-                const product = {
-                    id: productElement.dataset.productId,
-                    name: productElement.dataset.productName,
-                    price: parseFloat(productElement.dataset.productPrice),
-                    image: productElement.dataset.productImage
-                };
-                addToCart(product);
-            });
-        });
-        
-        // 初始化购物车数量显示
-        updateCartCount();
-        
-        // 购物车模态框功能
-        const cartIcon = document.getElementById('cartIcon');
-        let cartModal;
-        
-        // 创建购物车模态框
-        function createCartModal() {
-            cartModal = document.createElement('div');
-            cartModal.className = 'fixed inset-0 bg-black/50 z-50 flex items-center justify-center opacity-0 invisible tea-smooth-transition';
-            cartModal.innerHTML = `
-                <div class="bg-white rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto p-6">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-bold text-primary">购物车</h3>
-                        <button id="closeCartBtn" class="text-ink/60 hover:text-ink">
-                            <i class="fa-solid fa-xmark text-xl"></i>
-                        </button>
-                    </div>
-                    <div id="cartItems" class="space-y-4">
-                        <!-- 购物车商品将在这里动态生成 -->
-                    </div>
-                    <div class="mt-6 pt-6 border-t border-gray-100">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="font-medium">总计：</span>
-                            <span class="text-xl font-bold text-gold" id="cartTotal">¥0</span>
-                        </div>
-                        <button id="checkoutBtn" class="w-full py-3 bg-primary text-white rounded-lg hover:bg-primary/90 tea-smooth-transition">
-                            去结算
-                        </button>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(cartModal);
-            
-            // 关闭按钮事件
-            document.getElementById('closeCartBtn').addEventListener('click', closeCartModal);
-            
-            // 点击模态框背景关闭
-            cartModal.addEventListener('click', function(e) {
-                if (e.target === cartModal) {
-                    closeCartModal();
-                }
-            });
-            
-            // 去结算按钮事件
-            document.getElementById('checkoutBtn').addEventListener('click', function() {
-                alert('结算功能开发中');
-            });
-        }
-        
-        // 打开购物车模态框
-        function openCartModal() {
-            if (!cartModal) {
-                createCartModal();
-            }
-            updateCartModal();
-            cartModal.classList.remove('opacity-0', 'invisible');
-            document.body.style.overflow = 'hidden';
-        }
-        
-        // 关闭购物车模态框
-        function closeCartModal() {
-            cartModal.classList.add('opacity-0', 'invisible');
-            document.body.style.overflow = '';
-        }
-        
-        // 更新购物车模态框内容
-        function updateCartModal() {
-            const cartItemsContainer = document.getElementById('cartItems');
-            const cartTotalElement = document.getElementById('cartTotal');
-            
-            if (cart.length === 0) {
-                cartItemsContainer.innerHTML = `
-                    <div class="text-center py-12">
-                        <i class="fa-solid fa-shopping-cart text-4xl text-ink/30 mb-4"></i>
-                        <p class="text-ink/60">购物车为空</p>
-                    </div>
-                `;
-                cartTotalElement.textContent = '¥0';
-                return;
-            }
-            
-            let total = 0;
-            cartItemsContainer.innerHTML = cart.map(item => {
-                const itemTotal = item.price * item.quantity;
-                total += itemTotal;
-                return `
-                    <div class="flex items-center gap-4">
-                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
-                        <div class="flex-1">
-                            <h4 class="font-medium">${item.name}</h4>
-                            <p class="text-gold font-bold">¥${item.price}</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button class="decrease-btn w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50" data-id="${item.id}">
-                                <i class="fa-solid fa-minus text-sm"></i>
-                            </button>
-                            <span class="w-8 text-center">${item.quantity}</span>
-                            <button class="increase-btn w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50" data-id="${item.id}">
-                                <i class="fa-solid fa-plus text-sm"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            
-            cartTotalElement.textContent = `¥${total.toFixed(2)}`;
-            
-            // 添加数量调整按钮事件
-            document.querySelectorAll('.decrease-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    const productId = this.dataset.id;
-                    const item = cart.find(item => item.id === productId);
-                    if (item.quantity > 1) {
-                        item.quantity -= 1;
-                    } else {
-                        cart = cart.filter(item => item.id !== productId);
-                    }
-                    updateCartCount();
-                    updateCartModal();
-                });
-            });
-            
-            document.querySelectorAll('.increase-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    const productId = this.dataset.id;
-                    const item = cart.find(item => item.id === productId);
-                    item.quantity += 1;
-                    updateCartCount();
-                    updateCartModal();
-                });
-            });
-        }
-        
-        // 购物车图标点击事件
-        cartIcon.addEventListener('click', function(e) {
-            e.preventDefault();
-            openCartModal();
-        });
-    })();
-    </script>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M8 3l4 8 5-5 5 15H2L8 3z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M12 20c0-6 2-9 8-9 0 5-3 8-8 9z"/><path d="M12 20c0-4-2-6-7-6 0 4 2 6 7 6z"/><path d="M12 20V9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+</svg>
 
-    <!-- AI 智能聊天助手 -->
-    <div id="chatContainer" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        <!-- 聊天窗口：默认隐藏但保留占位，避免容器高度变化导致图标跳动 -->
-        <div id="chatWindow" class="mb-4 w-[350px] h-[450px] bg-white rounded-2xl tea-shadow overflow-hidden flex flex-col tea-smooth-transition invisible opacity-0">
-            <!-- 聊天头部 -->
-            <div class="bg-primary text-white p-4 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-robot"></i>
-                    <span class="font-medium">黔茶云智能助手</span>
-                </div>
-                <button id="closeChatBtn" class="hover:text-white/80 tea-smooth-transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <!-- 消息列表 -->
-            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-rice space-y-3">
-                <div class="flex gap-2">
-                    <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                        <i class="fa-solid fa-robot text-sm"></i>
-                    </div>
-                    <div class="bg-white p-3 rounded-2xl rounded-tl-none max-w-[80%] tea-shadow">
-                        <p class="text-sm">您好！我是黔茶云智能助手，有什么关于贵州茶叶、茶园管理或者产品的问题都可以问我哦~</p>
-                    </div>
-                </div>
-            </div>
-            <!-- 输入区域 -->
-            <div class="p-4 border-t border-gray-100 bg-white">
-                <div class="flex gap-2">
-                    <input id="chatInput" type="text" placeholder="输入您的问题..." class="flex-1 px-4 py-2 border border-gray-200 rounded-full focus:outline-none focus:border-primary tea-smooth-transition">
-                    <button id="sendChatBtn" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 tea-smooth-transition">
-                        <i class="fa-solid fa-paper-plane text-sm"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- 聊天按钮（可拖动的图标组件） -->
-        <button id="openChatBtn" class="w-14 h-14 rounded-full bg-primary text-white text-2xl shadow-lg hover:bg-primary/90 tea-smooth-transition flex items-center justify-center cursor-move">
-            <i class="fa-solid fa-comments"></i>
-        </button>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="黔茶云 · 云锦黔茶 首页">
+      <img src="assets/img/logo-symbol.png" alt="云锦黔茶标志" width="42" height="39">
+      <span class="brand-text"><strong>黔茶云</strong><small>YUNJIN QIANCHA</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#home" class="active">首页</a>
+      <a href="#products">产品中心</a>
+      <a href="#portfolio">设计作品</a>
+      <a href="#culture">茶文化</a>
+      <a href="#smart-tea">智慧茶园</a>
+      <a href="#achievements">项目成果</a>
+      <a href="#about">关于我们</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-outline header-cta" href="#achievements">荣誉成果</a>
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <a class="nav-item" href="#home">首页 <span>01</span></a>
+  <a class="nav-item" href="#products">产品中心 <span>02</span></a>
+  <a class="nav-item" href="#portfolio">设计作品 <span>03</span></a>
+  <a class="nav-item" href="#culture">茶文化 <span>04</span></a>
+  <a class="nav-item" href="#smart-tea">智慧茶园 <span>05</span></a>
+  <a class="nav-item" href="#achievements">项目成果 <span>06</span></a>
+  <a class="nav-item" href="#about">关于我们 <span>07</span></a>
+  <div class="drawer-foot">
+    贵州茶 · 干净茶 · 天下联<br>
+    service@qianchayun.com
+  </div>
+</aside>
+<div class="drawer-mask" id="drawerMask"></div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="assets/img/hero-field.jpg" alt="云雾茶山间的贵州采茶人" fetchpriority="high" width="1600" height="929">
+  </div>
+  <div class="container hero-content">
+    <div class="eyebrow reveal"><i></i> 第十五届“挑战杯” · 云锦黔茶——贵州云端茶产业</div>
+    <h1 class="reveal" style="--delay:.08s">让每一片茶叶<br><em>都拥有智慧</em></h1>
+    <p class="hero-desc reveal" style="--delay:.16s">依托贵州 700 万亩茶园核心资源，以“茶产业 + 科技”为核心，打造从茶园到茶杯的全产业链数字化智能平台。</p>
+    <div class="hero-actions reveal" style="--delay:.24s">
+      <a class="btn btn-primary" href="#products">探索云锦黔茶 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="#achievements">查看项目成果</a>
+    </div>
+    <ul class="hero-badges reveal" style="--delay:.32s">
+      <li>挑战杯贵州省赛二等奖</li>
+      <li>中国国际大学生创新大赛校赛银奖</li>
+      <li>2 项发明专利申请受理</li>
+    </ul>
+  </div>
+  <div class="hero-side" aria-hidden="true">贵州茶 · 干净茶 · 天下联</div>
+  <a href="#advantages" class="scroll-hint" aria-label="向下滚动查看"><span></span></a>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats" aria-label="项目关键数据">
+  <div class="container stats-grid">
+    <div class="stat reveal"><strong data-count="700">700</strong><span>万亩核心茶园</span></div>
+    <div class="stat reveal" style="--delay:.08s"><strong data-count="900">900</strong><span>亿元综合产值</span></div>
+    <div class="stat reveal" style="--delay:.16s"><strong data-count="30" data-suffix="+">30+</strong><span>合作茶企品牌</span></div>
+    <div class="stat reveal" style="--delay:.24s"><strong data-count="100" data-suffix="万+">100万+</strong><span>用户的信赖之选</span></div>
+  </div>
+</section>
+
+<!-- ============ ADVANTAGES ============ -->
+<section class="section section-cream" id="advantages">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Brand Advantages</span>
+      <h2>品牌核心优势</h2>
+      <p>以科技赋能传统茶产业，打造贵州茶产业现代化标杆</p>
+      <div class="rule"></div>
+    </div>
+    <div class="adv-grid">
+      <article class="adv-card reveal">
+        <span class="adv-num">01</span>
+        <div class="adv-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></div>
+        <h3>贵州大数据中心支撑</h3>
+        <p>依托中国南方数据中心示范基地强大算力，实现从茶园到茶杯的全程数字化管理与溯源。</p>
+      </article>
+      <article class="adv-card reveal" style="--delay:.1s">
+        <span class="adv-num">02</span>
+        <div class="adv-icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></div>
+        <h3>中国第一产茶区资源</h3>
+        <p>坐拥贵州 700 万亩核心茶园资源，2024 年综合产值突破 900 亿元，源头直供正宗贵州好茶。</p>
+      </article>
+      <article class="adv-card reveal" style="--delay:.2s">
+        <span class="adv-num">03</span>
+        <div class="adv-icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></div>
+        <h3>产研学一体化创新</h3>
+        <p>联合贵州大学茶学院等科研机构，创新夏秋茶发酵调控技术，构建黔茶数字创新联盟。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="section section-paper" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Products</span>
+      <h2>云锦黔茶 · 产品矩阵</h2>
+      <p>从一杯贵州好茶到茶源深加工产品，让夏秋茶资源变废为宝</p>
+      <div class="rule"></div>
+    </div>
+    <div class="filter-bar reveal" role="group" aria-label="产品分类筛选">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">全部产品</button>
+      <button class="filter-btn" type="button" data-filter="green" aria-pressed="false">绿茶</button>
+      <button class="filter-btn" type="button" data-filter="black" aria-pressed="false">红茶</button>
+      <button class="filter-btn" type="button" data-filter="matcha" aria-pressed="false">抹茶</button>
+      <button class="filter-btn" type="button" data-filter="derived" aria-pressed="false">茶源衍生</button>
     </div>
 
-    <script>
-    // AI聊天助手逻辑
-    const openChatBtn = document.getElementById('openChatBtn');
-    const closeChatBtn = document.getElementById('closeChatBtn');
-    const chatWindow = document.getElementById('chatWindow');
-    const sendChatBtn = document.getElementById('sendChatBtn');
-    const chatInput = document.getElementById('chatInput');
-    const chatMessages = document.getElementById('chatMessages');
+    <div class="product-grid" id="productGrid">
+      <article class="product-card reveal" data-cat="green">
+        <div class="product-media" data-lightbox data-group="product" data-caption="紫翠香 · 绿茶包装设计提案" data-src="assets/img/work-zicuixiang-green.jpg">
+          <span class="product-tag">绿茶 · 礼盒装</span>
+          <img src="assets/img/work-zicuixiang-green.jpg" alt="紫翠香绿茶包装设计提案" loading="lazy" width="1200" height="849">
+        </div>
+        <div class="product-body">
+          <span class="cat">ZI CUI XIANG</span>
+          <h3>紫翠香 · 绿茶</h3>
+          <p>墨绿底色配鎏金工艺，山水云纹与茶芽元素相映，呈现高端绿茶礼盒质感，鲜爽回甘。</p>
+          <div class="product-chips"><span class="chip">高山绿茶</span><span class="chip">礼盒 / 罐装</span></div>
+        </div>
+      </article>
 
-    // 打开聊天窗口
-    openChatBtn.addEventListener('click', (e) => {
-        // 切换显示状态，仅修改可见性，不改变元素占位，避免图标跳动
-        chatWindow.classList.toggle('invisible');
-        chatWindow.classList.toggle('opacity-0');
-        if(!chatWindow.classList.contains('invisible')) {
-            chatInput.focus();
+      <article class="product-card reveal" data-cat="black" style="--delay:.06s">
+        <div class="product-media" data-lightbox data-group="product" data-caption="紫翠香 · 红茶包装设计提案" data-src="assets/img/work-zicuixiang-black.jpg">
+          <span class="product-tag">红茶 · 礼盒装</span>
+          <img src="assets/img/work-zicuixiang-black.jpg" alt="紫翠香红茶包装设计提案" loading="lazy" width="1200" height="849">
+        </div>
+        <div class="product-body">
+          <span class="cat">ZI CUI XIANG</span>
+          <h3>紫翠香 · 红茶</h3>
+          <p>紫红与暖金交织，蜜香温润、汤色红亮，以东方茶礼语言呈现贵州红茶品质。</p>
+          <div class="product-chips"><span class="chip">工夫红茶</span><span class="chip">礼盒 / 罐装</span></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" data-cat="green" style="--delay:.12s">
+        <div class="product-media" data-lightbox data-group="product" data-caption="紫绮香 · 绿茶包装设计提案" data-src="assets/img/work-ziqixiang-green.jpg">
+          <span class="product-tag">绿茶 · 系列装</span>
+          <img src="assets/img/work-ziqixiang-green.jpg" alt="紫绮香绿茶包装设计提案" loading="lazy" width="1200" height="849">
+        </div>
+        <div class="product-body">
+          <span class="cat">ZI QI XIANG</span>
+          <h3>紫绮香 · 绿茶</h3>
+          <p>清雅豆绿配色，方盒、圆罐与手提袋全场景覆盖，适合日常自饮与节庆礼赠。</p>
+          <div class="product-chips"><span class="chip">明前绿茶</span><span class="chip">全场景包装</span></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" data-cat="black" style="--delay:.18s">
+        <div class="product-media" data-lightbox data-group="product" data-caption="紫绮香 · 红茶包装设计提案" data-src="assets/img/work-ziqixiang-black.jpg">
+          <span class="product-tag">红茶 · 系列装</span>
+          <img src="assets/img/work-ziqixiang-black.jpg" alt="紫绮香红茶包装设计提案" loading="lazy" width="1200" height="849">
+        </div>
+        <div class="product-body">
+          <span class="cat">ZI QI XIANG</span>
+          <h3>紫绮香 · 红茶</h3>
+          <p>玫瑰红与茶褐配色，简约现代而不失温度，甜香馥郁，适合多元消费场景。</p>
+          <div class="product-chips"><span class="chip">贵州红茶</span><span class="chip">自饮 / 伴手礼</span></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" data-cat="green">
+        <div class="product-media" data-lightbox data-group="product" data-caption="泠锦 · 绿茶礼盒效果展示" data-src="assets/img/product-lingjin.jpg">
+          <span class="product-tag">绿茶 · 礼盒 / 罐装</span>
+          <img src="assets/img/product-lingjin.jpg" alt="泠锦绿茶礼盒与罐装产品展示" loading="lazy" width="1000" height="1000">
+        </div>
+        <div class="product-body">
+          <span class="cat">LING JIN</span>
+          <h3>泠锦 · 绿茶</h3>
+          <p>雾青绿底色配山水叶脉插画，方盒、密封罐、手提袋形成完整礼赠体系，清香持久。</p>
+          <div class="product-chips"><span class="chip">生态绿茶</span><span class="chip">六件套包装</span></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" data-cat="black" style="--delay:.06s">
+        <div class="product-media" data-lightbox data-group="product" data-caption="绛枞 · 红茶礼盒效果展示" data-src="assets/img/product-jiangcong.jpg">
+          <span class="product-tag">红茶 · 礼盒 / 罐装</span>
+          <img src="assets/img/product-jiangcong.jpg" alt="绛枞红茶礼盒与罐装产品展示" loading="lazy" width="1000" height="1000">
+        </div>
+        <div class="product-body">
+          <span class="cat">JIANG CONG</span>
+          <h3>绛枞 · 红茶</h3>
+          <p>绛红与茶褐碰撞，山水茶园纹样贯穿礼盒、铁罐与单片茶包，甜香馥郁、汤色红亮。</p>
+          <div class="product-chips"><span class="chip">高山红茶</span><span class="chip">礼盒 / 茶包</span></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" data-cat="matcha" style="--delay:.12s">
+        <div class="product-media" data-lightbox data-group="product" data-caption="一抹甜青 · 抹茶粉产品展示" data-src="assets/img/product-matcha.jpg">
+          <span class="product-tag">抹茶 · 罐装 / 条装</span>
+          <img src="assets/img/product-matcha.jpg" alt="一抹甜青抹茶粉产品展示" loading="lazy" width="1000" height="1000">
+        </div>
+        <div class="product-body">
+          <span class="cat">YI MO TIAN QING</span>
+          <h3>一抹甜青 · 抹茶粉</h3>
+          <p>鲜嫩茶芽研磨，粉质细腻、色泽翠绿，入口清新回甘，可冲饮、烘焙与调饮。</p>
+          <div class="product-chips"><span class="chip">茶粉深加工</span><span class="chip">冲饮 / 烘焙</span></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" data-cat="derived" style="--delay:.18s">
+        <div class="product-media" data-lightbox data-group="product" data-caption="粒粒皆辛苦 · 茶多酚鱼饲料包装" data-src="assets/img/product-feed.jpg">
+          <span class="product-tag">茶源衍生 · 500g</span>
+          <img src="assets/img/product-feed.jpg" alt="粒粒皆辛苦茶多酚鱼饲料包装" loading="lazy" width="750" height="1000">
+        </div>
+        <div class="product-body">
+          <span class="cat">LI LI JIE XIN KU</span>
+          <h3>粒粒皆辛苦 · 茶多酚鱼饲料</h3>
+          <p>以茶多酚、茶蛋白等茶源成分构建生态营养配方，助力水产健康养殖，提升夏秋茶附加值。</p>
+          <div class="product-chips"><span class="chip">茶多酚应用</span><span class="chip">生态鱼饲料</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="grid-note">产品图片为云锦黔茶系列包装设计提案与效果展示，点击图片可查看大图。</p>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="section section-dark" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Design Portfolio</span>
+      <h2>从一片叶，到一件作品</h2>
+      <p>以东方山水、茶礼文化与现代视觉语言，完成 7 大品牌全案包装设计：品牌配色、Logo、刀版结构与礼盒 / 罐体 / 手提袋效果图。</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="portfolio-grid">
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="紫翠香 · 绿茶包装设计提案" data-src="assets/img/work-zicuixiang-green.jpg">
+        <img src="assets/img/work-zicuixiang-green.jpg" alt="紫翠香绿茶包装设计提案" loading="lazy" width="1200" height="849">
+        <span class="work-cap"><span><span>绿茶 · 全案包装</span><strong>紫翠香 · 绿茶包装提案</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="紫翠香 · 红茶包装设计提案" data-src="assets/img/work-zicuixiang-black.jpg" style="--delay:.05s">
+        <img src="assets/img/work-zicuixiang-black.jpg" alt="紫翠香红茶包装设计提案" loading="lazy" width="1200" height="849">
+        <span class="work-cap"><span><span>红茶 · 全案包装</span><strong>紫翠香 · 红茶包装提案</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="紫翠香 · 绿茶罐体设计" data-src="assets/img/work-zicuixiang-can.jpg">
+        <img src="assets/img/work-zicuixiang-can.jpg" alt="紫翠香绿茶罐体设计图" loading="lazy" width="1200" height="1038">
+        <span class="work-cap"><span><span>罐体设计 · 工艺与尺寸</span><strong>紫翠香 · 绿茶罐体设计</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="紫绮香 · 绿茶包装设计提案" data-src="assets/img/work-ziqixiang-green.jpg" style="--delay:.1s">
+        <img src="assets/img/work-ziqixiang-green.jpg" alt="紫绮香绿茶包装设计提案" loading="lazy" width="1200" height="849">
+        <span class="work-cap"><span><span>绿茶 · 全案包装</span><strong>紫绮香 · 绿茶包装提案</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="紫绮香 · 红茶包装设计提案" data-src="assets/img/work-ziqixiang-black.jpg">
+        <img src="assets/img/work-ziqixiang-black.jpg" alt="紫绮香红茶包装设计提案" loading="lazy" width="1200" height="849">
+        <span class="work-cap"><span><span>红茶 · 全案包装</span><strong>紫绮香 · 红茶包装提案</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="泠锦 · 绿茶包装设计提案" data-src="assets/img/work-lingjin.jpg" style="--delay:.05s">
+        <img src="assets/img/work-lingjin.jpg" alt="泠锦绿茶包装设计提案" loading="lazy" width="1200" height="849">
+        <span class="work-cap"><span><span>绿茶 · 全案包装</span><strong>泠锦 · 绿茶包装提案</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="绛枞 · 红茶包装设计提案" data-src="assets/img/work-jiangcong.jpg" style="--delay:.1s">
+        <img src="assets/img/work-jiangcong.jpg" alt="绛枞红茶包装设计提案" loading="lazy" width="849" height="1200">
+        <span class="work-cap"><span><span>红茶 · 全案包装</span><strong>绛枞 · 红茶包装提案</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+      <button class="work reveal" type="button" data-lightbox data-group="portfolio" data-caption="醉酡 · 红茶包装设计提案" data-src="assets/img/work-zuitao.jpg" style="--delay:.15s">
+        <img src="assets/img/work-zuitao.jpg" alt="醉酡红茶包装设计提案" loading="lazy" width="854" height="1200">
+        <span class="work-cap"><span><span>红茶 · 全案包装</span><strong>醉酡 · 红茶包装提案</strong></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+      </button>
+    </div>
+
+    <div class="portfolio-foot reveal">
+      <span class="tagline"><i></i> 团队成员参与完成的产品包装与品牌视觉设计作品</span>
+      <span>品牌定位 · 配色系统 · Logo 设计 · 包装刀版 · 效果图呈现</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CULTURE ============ -->
+<section class="section section-cream" id="culture">
+  <div class="container culture-grid">
+    <div>
+      <div class="section-head left reveal">
+        <span class="kicker">Tea Culture</span>
+        <h2>千年茶道 · 一脉相承</h2>
+        <p>传承中华茶文化精髓，解读茶史、茶道与茶知识，让每一杯贵州茶都有文化可讲。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="culture-cards">
+        <article class="culture-card reveal">
+          <div class="cc-top"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span>茶道文化</span></div>
+          <h3>中国茶道的千年传承与精神内核</h3>
+          <p>解读“和、敬、清、寂”的茶道精神，从茶礼、茶俗、茶艺中感受东方美学。</p>
+        </article>
+        <article class="culture-card reveal" style="--delay:.08s">
+          <div class="cc-top"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span>茶知识</span></div>
+          <h3>六大茶类的冲泡技巧与水温把控</h3>
+          <p>绿茶 80℃、红茶 90℃、乌龙沸水高冲，不同茶类的冲泡方法一次读懂。</p>
+        </article>
+        <article class="culture-card reveal" style="--delay:.16s">
+          <div class="cc-top"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg><span>茶史溯源</span></div>
+          <h3>贵州茶产业的历史渊源与发展历程</h3>
+          <p>从古茶籽化石到中国第一产茶区，看贵州茶如何穿越千年、香飘世界。</p>
+        </article>
+        <article class="culture-card reveal" style="--delay:.24s">
+          <div class="cc-top"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span>茶器美学</span></div>
+          <h3>好茶配好器，不同茶叶适配的茶具</h3>
+          <p>紫砂、瓷器、玻璃茶具各有特性，选对茶器才能激发茶汤最佳风味。</p>
+        </article>
+      </div>
+      <div class="media-note reveal">
+        <strong>新媒体内容运营</strong>：项目公众号已推出《黔茶云首篇推送》《舌尖上的中国茶：一片叶子的山河岁月》等原创推文，持续输出茶文化与品牌内容。
+      </div>
+    </div>
+    <div class="culture-visual reveal">
+      <div class="frame"><img src="assets/img/cover-field.jpg" alt="贵州高原茶山采茶人" loading="lazy" width="900" height="1273"></div>
+      <div class="visual-caption">
+        <strong>好山好水出好茶</strong>
+        <span>贵州 · 高原茶园 · 干净茶</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SMART TEA ============ -->
+<section class="section section-paper" id="smart-tea">
+  <div class="container smart-grid">
+    <div class="smart-visual reveal">
+      <img src="assets/img/field-guide.jpg" alt="团队在贵州茶园开展实地调研与技术指导" loading="lazy" width="605" height="378">
+      <div class="smart-caption"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> 团队深入茶园开展实地调研与技术指导</div>
+    </div>
+    <div>
+      <div class="section-head left reveal">
+        <span class="kicker">Smart Tea Garden</span>
+        <h2>智慧茶园 · 绿色防控</h2>
+        <p>依托大数据与生物技术，实现绿色防控，守护茶园生态与茶叶品质。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="smart-list">
+        <div class="smart-item reveal">
+          <div class="smart-ic"><svg class="icon" aria-hidden="true"><use href="#i-signal"/></svg></div>
+          <div>
+            <h3>智能监测预警</h3>
+            <p>部署物联网监测设备，实时采集茶园温湿度、病虫害基数等数据，通过 AI 算法提前 7–10 天预警病虫害风险，实现早发现、早防控。</p>
+          </div>
+        </div>
+        <div class="smart-item reveal" style="--delay:.08s">
+          <div class="smart-ic"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+          <div>
+            <h3>绿色生物防治</h3>
+            <p>推广天敌昆虫（瓢虫、捕食螨、草蛉）与生物农药（苏云金杆菌等）绿色防控技术，减少化学农药使用量 80% 以上，保障茶叶安全。</p>
+          </div>
+        </div>
+        <div class="smart-item reveal" style="--delay:.16s">
+          <div class="smart-ic"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
+          <div>
+            <h3>数字化治理指导</h3>
+            <p>基于大数据平台为茶农提供定制化治理方案，包括施药时间、用量与方法，手机端实时查看，精准防控。</p>
+          </div>
+        </div>
+      </div>
+      <div class="pill-row reveal">
+        <span class="pill">夏秋茶苦涩味调控技术</span>
+        <span class="pill">贵州大学茶学院技术支撑</span>
+        <span class="pill">茶产业大数据平台</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section class="section section-cream" id="achievements">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Honors &amp; Patents</span>
+      <h2>项目成果</h2>
+      <p>从赛事荣誉到知识产权，记录云锦黔茶团队在创新创业路上的每一步成长</p>
+      <div class="rule"></div>
+    </div>
+
+    <!-- Honors -->
+    <div class="sub-head reveal"><h3>赛事荣誉</h3><span class="badge">3 项荣誉</span></div>
+    <div class="honor-grid">
+      <article class="honor-card reveal">
+        <div class="honor-media" data-lightbox data-group="cert" data-src="assets/img/cert-provincial.jpg" data-caption="第十五届“挑战杯”贵州省大学生创业计划竞赛 · 二等奖">
+          <span class="honor-badge">省级二等奖</span>
+          <img src="assets/img/cert-provincial.jpg" alt="第十五届挑战杯贵州省大学生创业计划竞赛二等奖获奖证书" loading="lazy" width="1200" height="1600">
+        </div>
+        <div class="honor-body">
+          <h4>第十五届“挑战杯”贵州省大学生创业计划竞赛</h4>
+          <p class="proj">项目《云锦黔茶——贵州云端茶产业》荣获 <strong>二等奖</strong></p>
+          <div class="honor-meta"><span class="level">省级 · 二等奖</span><span>共青团贵州省委 · 贵州省教育厅等</span></div>
+        </div>
+      </article>
+      <article class="honor-card reveal" style="--delay:.1s">
+        <div class="honor-media" data-lightbox data-group="cert" data-src="assets/img/cert-school.jpg" data-caption="第十五届“挑战杯”中国大学生创业计划竞赛贵州大学校内选拔赛 · 二等奖">
+          <span class="honor-badge">校级二等奖</span>
+          <img src="assets/img/cert-school.jpg" alt="第十五届挑战杯贵州大学校内选拔赛二等奖获奖证书" loading="lazy" width="1200" height="900">
+        </div>
+        <div class="honor-body">
+          <h4>第十五届“挑战杯”中国大学生创业计划竞赛贵州大学校内选拔赛</h4>
+          <p class="proj">项目《黔茶云——贵州云端茶产业》荣获 <strong>二等奖</strong></p>
+          <div class="honor-meta"><span class="level">校级 · 二等奖</span><span>2026 年 5 月</span></div>
+        </div>
+      </article>
+      <article class="honor-card reveal" style="--delay:.2s">
+        <div class="honor-media" data-lightbox data-group="cert" data-src="assets/img/cert-innovation.jpg" data-caption="中国国际大学生创新大赛（2026）贵州大学校赛 · 银奖">
+          <span class="honor-badge">校赛银奖</span>
+          <img src="assets/img/cert-innovation.jpg" alt="中国国际大学生创新大赛2026贵州大学校赛银奖获奖证书" loading="lazy" width="1200" height="1600">
+        </div>
+        <div class="honor-body">
+          <h4>中国国际大学生创新大赛（2026）贵州大学校赛</h4>
+          <p class="proj">作品《云锦黔茶——贵州云端茶产业》荣获 <strong>银奖</strong></p>
+          <div class="honor-meta"><span class="level">校级 · 银奖</span><span>2026 年 8 月</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- IP & R&D -->
+    <div class="sub-head reveal"><h3>知识产权与研发成果</h3><span class="badge">专利 · 深加工</span></div>
+    <div class="two-panels">
+      <article class="panel reveal">
+        <div class="panel-head">
+          <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
+          <div><h3>发明专利申请受理</h3><span>2 项 · 茶功能成分医药应用</span></div>
+        </div>
+        <div class="patent-list">
+          <div class="patent-item">
+            <span class="patent-no">01</span>
+            <div>
+              <h4>茶树中类黄酮糖苷在制备抑制胃癌细胞扩散药物中的应用</h4>
+              <small>专利申请受理号：PA251179-1P</small>
+            </div>
+          </div>
+          <div class="patent-item">
+            <span class="patent-no">02</span>
+            <div>
+              <h4>高类黄酮糖苷绿茶在制备阻断结肠癌细胞扩散药物中的应用</h4>
+              <small>专利申请受理号：PA251180-1P</small>
+            </div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <p>围绕茶叶中类黄酮糖苷的功能活性开展应用研究，拓展茶资源高值化利用路径。</p>
+        </div>
+      </article>
+
+      <article class="panel reveal" style="--delay:.1s">
+        <div class="panel-head">
+          <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+          <div><h3>茶源深加工研发产品</h3><span>4 款 · 稻花鱼全价饲料</span></div>
+        </div>
+        <div class="feed-grid">
+          <div class="feed-item"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><strong>茶多酚 · 稻花鱼全价料</strong><span>研发产品 01</span></div>
+          <div class="feed-item"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><strong>黄酮糖苷 · 稻花鱼全价料</strong><span>研发产品 02</span></div>
+          <div class="feed-item"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><strong>茶蛋白 · 稻花鱼全价料</strong><span>研发产品 03</span></div>
+          <div class="feed-item"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><strong>茶多糖 · 稻花鱼全价料</strong><span>研发产品 04</span></div>
+        </div>
+        <div class="panel-foot">
+          <p>将茶多酚、茶蛋白、茶多糖等成分应用于水产饲料，让夏秋茶“废叶”变“金叶”。</p>
+          <a class="link-arrow" href="assets/docs/rd-patents.pdf" target="_blank" rel="noopener">查看研发专利材料 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Team & practice -->
+    <div class="sub-head reveal"><h3>团队成员与创新实践</h3><span class="badge">关于我们</span></div>
+    <div class="team-grid">
+      <article class="team-card reveal">
+        <div class="team-top">
+          <div class="avatar" aria-hidden="true">王</div>
+          <div>
+            <h4>王嘉骏</h4>
+            <span>贵州大学计算机科学与技术学院 · 24 级计算机技术</span>
+          </div>
+        </div>
+        <span class="team-role">项目成员 · 官网设计与开发 / 品牌包装视觉设计</span>
+        <p>参与<strong>黔茶云官网</strong>的整体视觉设计与前端开发，完成<strong>云锦黔茶系列产品包装</strong>（紫翠香、紫绮香、泠锦、绛枞、醉酡等）的品牌视觉与包装设计，并参与项目书、路演 PPT 等数字化展示材料制作。</p>
+        <div class="team-tags">
+          <span class="chip">网站设计与开发</span>
+          <span class="chip">品牌视觉</span>
+          <span class="chip">包装设计</span>
+          <span class="chip">项目展示材料</span>
+        </div>
+      </article>
+
+      <article class="team-card reveal" style="--delay:.1s">
+        <div class="team-top">
+          <div class="avatar alt" aria-hidden="true"><svg class="icon" style="width:26px;height:26px" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+          <div>
+            <h4>独弦荔韵 · AIGC 非遗数字化</h4>
+            <span>王嘉骏 · 项目负责人｜关联创新项目</span>
+          </div>
+        </div>
+        <span class="team-role">AIGC 驱动的非遗文化数字化保护与活态传承平台</span>
+        <p>面向苗绣、皮影等非遗门类，构建“<strong>采集—生成—变现</strong>”全链条：通过数字化采集与垂直模型微调，让用户输入关键词即可生成合规纹样，让传承人从数据授权与文创销售中获益。项目已采集 <strong>2000+ 件</strong>非遗作品，覆盖 <strong>6 大门类</strong>垂直模型，申请软件著作权 <strong>2 项</strong>。</p>
+        <div class="team-stats">
+          <div><strong>2000+</strong><span>非遗数字化作品</span></div>
+          <div><strong>6</strong><span>大门类垂直模型</span></div>
+          <div><strong>2</strong><span>项软件著作权</span></div>
+        </div>
+        <div class="team-tags">
+          <span class="chip">AIGC 纹样生成</span>
+          <span class="chip">非遗数字化</span>
+          <span class="chip">乡村振兴赛道</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section section-paper" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-head left reveal">
+          <span class="kicker">About Us</span>
+          <h2>关于黔茶云</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="reveal"><strong>黔茶云生态有限公司</strong>总部位于贵阳，秉承“绿水青山就是金山银山”理念，以数字化技术推动贵州高山绿茶发展，致力于实现“干净黔茶、全球共享”的愿景。</p>
+        <p class="reveal" style="--delay:.06s">团队依托<strong>贵州大学茶学院</strong>、<strong>贵州省茶产业创新发展中心</strong>，运用农艺措施、现代生物技术、微生物学与分子技术，科学调控夏秋茶苦涩味；通过大数据平台让农户在家就能享受“专家”指导，并统一收购、再加工、分级销售夏秋茶，构建“技术 + 产品 + 服务”的产业链模式。</p>
+        <p class="reveal" style="--delay:.12s">项目《<strong>云锦黔茶——贵州云端茶产业</strong>》参加第十五届“挑战杯”及中国国际大学生创新大赛（2026），累计获省级二等奖、校级二等奖、校赛银奖等荣誉，并形成系列包装设计与知识产权成果。</p>
+        <div class="about-checks reveal" style="--delay:.18s">
+          <div class="check-item"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>夏秋茶苦涩味调控技术</span></div>
+          <div class="check-item"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>贵州大学茶学院技术支撑</span></div>
+          <div class="check-item"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>茶产业大数据平台</span></div>
+          <div class="check-item"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>贵州省“十四五”规划重点方向</span></div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="stamp" aria-hidden="true">云锦<br>黔茶</div>
+        <div class="brand-card">
+          <img src="assets/img/logo-yunjin.jpg" alt="云锦黔茶品牌标志" loading="lazy" width="520" height="520">
+          <h3>云锦黔茶</h3>
+          <p>贵州云端茶产业 · 干净黔茶 全球共享</p>
+          <div class="brand-meta">
+            <span class="chip">生态黔茶</span>
+            <span class="chip">数字赋能</span>
+            <span class="chip">夏秋茶开发</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy">
+      <article class="strategy-item reveal">
+        <span class="stage">STAGE 01 · 短期目标</span>
+        <h4>试点推广，创建品牌</h4>
+        <p>通过试点茶园推广夏秋茶产品，打开市场，创建企业品牌，实现初期盈利。</p>
+      </article>
+      <article class="strategy-item reveal" style="--delay:.08s">
+        <span class="stage">STAGE 02 · 中期规划</span>
+        <h4>平台完善，覆盖产区</h4>
+        <p>完善大数据平台，覆盖贵州主要茶区，形成“技术 + 产品 + 服务”的产业链模式。</p>
+      </article>
+      <article class="strategy-item reveal" style="--delay:.16s">
+        <span class="stage">STAGE 03 · 长期愿景</span>
+        <h4>世界茶源，黔茶出海</h4>
+        <p>推动“世界茶源在贵州”品牌建设，拓展跨境电商业务，让黔茶走向全球。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-brand">
+          <span class="logo-wrap"><img src="assets/img/logo-symbol.png" alt="云锦黔茶标志" loading="lazy" width="36" height="34"></span>
+          <span><strong>黔茶云</strong><small>YUNJIN QIANCHA</small></span>
+        </div>
+        <p>以“茶产业 + 科技”为战略核心，依托贵州大数据中心和中国第一产茶区优势，打造贵州茶产业现代化智能平台。</p>
+        <div class="f-badges">
+          <span>挑战杯省级二等奖</span>
+          <span>创新大赛校赛银奖</span>
+          <span>发明专利申请受理 2 项</span>
+        </div>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul class="footer-links">
+          <li><a href="#home">首页</a></li>
+          <li><a href="#products">产品中心</a></li>
+          <li><a href="#portfolio">设计作品</a></li>
+          <li><a href="#culture">茶文化</a></li>
+          <li><a href="#smart-tea">智慧茶园</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>项目成果</h4>
+        <ul class="footer-links">
+          <li><a href="#achievements">赛事荣誉</a></li>
+          <li><a href="#achievements">知识产权与研发</a></li>
+          <li><a href="#achievements">团队成员</a></li>
+          <li><a href="#portfolio">包装设计作品</a></li>
+          <li><a href="#about">关于我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>贵州省贵阳市 · 贵州大学茶学院产学研合作</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>service@qianchayun.com</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>周一至周日 9:00 – 22:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footYear">© 2026 黔茶云生态有限公司 · 云锦黔茶——贵州云端茶产业</span>
+      <span>贵州茶 · 干净茶 · 天下联</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating -->
+<button class="to-top" id="toTop" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="茶小云智能助手" aria-modal="false">
+  <div class="chat-head">
+    <div class="bot-ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+    <div><strong>茶小云 · 智能助手</strong><small>在线为您解答黔茶云相关问题</small></div>
+    <button class="chat-close" id="chatClose" aria-label="关闭对话"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg">
+      <div class="m-ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+      <div>
+        <div class="bubble">您好，我是茶小云。关于云锦黔茶产品、包装设计、获奖成果或专利技术，都可以问我。</div>
+        <div class="chat-chips" id="chatChips">
+          <button type="button" data-q="产品">有哪些产品？</button>
+          <button type="button" data-q="包装">包装设计作品</button>
+          <button type="button" data-q="获奖">获奖成果</button>
+          <button type="button" data-q="专利">专利技术</button>
+          <button type="button" data-q="联系">联系方式</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <form class="chat-input" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" placeholder="输入您的问题…" aria-label="输入问题">
+    <button type="submit" aria-label="发送"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+</div>
+<button class="chat-fab" id="chatFab" aria-label="打开茶小云智能助手" aria-expanded="false" aria-controls="chatPanel">
+  <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="ping"></span>
+</button>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true">
+  <div class="lb-inner">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="关闭预览"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一张"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一张"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Header scroll ---------- */
+  var header = document.getElementById('siteHeader');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    header.classList.toggle('scrolled', y > 30);
+    toTop.classList.toggle('show', y > 620);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- Mobile drawer ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('mobileDrawer');
+  var mask = document.getElementById('drawerMask');
+  function setDrawer(open){
+    drawer.classList.toggle('open', open);
+    mask.classList.toggle('show', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('open')); });
+  mask.addEventListener('click', function(){ setDrawer(false); });
+  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setDrawer(false); }); });
+
+  /* ---------- Active nav on scroll ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = '#' + en.target.id;
+          navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === id); });
         }
-    });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ navObs.observe(s); });
+  }
 
-    // 关闭聊天窗口
-    closeChatBtn.addEventListener('click', () => {
-        chatWindow.classList.add('invisible');
-        chatWindow.classList.add('opacity-0');
-    });
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  } else {
+    var revealObs = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in-view'); obs.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ revealObs.observe(el); });
+  }
 
-    // 发送消息
-    function sendMessage() {
-        const message = chatInput.value.trim();
-        if(!message) return;
-        
-        // 添加用户消息
-        const userMsgDiv = document.createElement('div');
-        userMsgDiv.className = 'flex gap-2 justify-end';
-        userMsgDiv.innerHTML = `
-            <div class="bg-primary text-white p-3 rounded-2xl rounded-tr-none max-w-[80%]">
-                <p class="text-sm">${message}</p>
-            </div>
-            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 flex-shrink-0">
-                <i class="fa-solid fa-user text-sm"></i>
-            </div>
-        `;
-        chatMessages.appendChild(userMsgDiv);
-        chatInput.value = '';
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        
-        // 【预留接口】此处可替换为实际的AI对话模型API调用
-        // 示例接口调用代码：
-        // fetch('/api/ai-chat', {
-        //     method: 'POST',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify({ user_message: message })
-        // })
-        // .then(res => res.json())
-        // .then(data => {
-        //     addBotMessage(data.reply_content);
-        // })
-        // .catch(err => {
-        //     addBotMessage('抱歉，当前服务暂时无法响应，请稍后再试。');
-        // });
-        
-        // 临时模拟AI回复（上线时请替换为上述接口调用逻辑）
-        setTimeout(() => {
-            const defaultReplies = [
-                "感谢您的提问，关于这个问题，我可以为您详细介绍贵州茶园的相关情况哦。",
-                "您的问题我已经收到啦，黔茶云的产品都是源自贵州生态茶园，品质有保障。",
-                "这个问题很专业呢，我们的茶园都采用绿色防控技术，保障茶叶的安全健康。",
-                "很高兴为您服务，如果您想了解我们的产品，可以查看产品中心哦。"
-            ];
-            const randomReply = defaultReplies[Math.floor(Math.random() * defaultReplies.length)];
-            addBotMessage(randomReply);
-        }, 800);
+  /* ---------- Counters ---------- */
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if(reduceMotion){ el.textContent = target + suffix; return; }
+    var dur = 1500, t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if(p < 1) requestAnimationFrame(step);
     }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var countObs = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animateCount(en.target); obs.unobserve(en.target); }
+      });
+    }, {threshold:.5});
+    counters.forEach(function(el){ countObs.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
 
-    // 添加机器人消息到聊天窗口
-    function addBotMessage(text) {
-        const botMsgDiv = document.createElement('div');
-        botMsgDiv.className = 'flex gap-2';
-        botMsgDiv.innerHTML = `
-            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                <i class="fa-solid fa-robot text-sm"></i>
-            </div>
-            <div class="bg-white p-3 rounded-2xl rounded-tl-none max-w-[80%] tea-shadow">
-                <p class="text-sm">${text}</p>
-            </div>
-        `;
-        chatMessages.appendChild(botMsgDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    // 绑定发送事件
-    sendChatBtn.addEventListener('click', sendMessage);
-    chatInput.addEventListener('keypress', (e) => {
-        if(e.key === 'Enter') {
-            sendMessage();
-        }
+  /* ---------- Product filter ---------- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var productCards = Array.prototype.slice.call(document.querySelectorAll('#productGrid .product-card'));
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      productCards.forEach(function(card){
+        var show = f === 'all' || card.getAttribute('data-cat') === f;
+        card.classList.toggle('is-hidden', !show);
+        if(show){ card.classList.add('in-view'); }
+      });
     });
+  });
 
-    // 组件拖动功能：
-    // 1. 聊天窗口右下角锁定在图标组件的右上角，两者绑定不分离
-    // 2. 拖动图标组件，整个组件同步移动
-    // 3. 边界限制，保证组件不会超出页面可视区域
-    let isDragging = false;
-    let startX, startY;
-    let offsetX, offsetY;
-    const chatContainer = document.getElementById('chatContainer');
-    // 组件固定尺寸
-    const containerWidth = 350; // 聊天窗口宽度
-    const containerHeight = 450 + 16 + 56; // 窗口高度+间距+图标高度
+  /* ---------- Back to top ---------- */
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'}); });
 
-    // 鼠标按下事件
-    openChatBtn.addEventListener('mousedown', (e) => {
-        startX = e.clientX;
-        startY = e.clientY;
-        offsetX = e.clientX - chatContainer.offsetLeft;
-        offsetY = e.clientY - chatContainer.offsetTop;
+  /* ---------- Lightbox ---------- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCount = document.getElementById('lbCount');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var lbClose = document.getElementById('lbClose');
+  var lbItems = [], lbIndex = 0, lastFocus = null;
+
+  function renderLb(){
+    var it = lbItems[lbIndex];
+    if(!it) return;
+    lbImg.src = it.src;
+    lbImg.alt = it.caption || '';
+    lbCap.textContent = it.caption || '';
+    lbCount.textContent = lbItems.length > 1 ? (lbIndex + 1) + ' / ' + lbItems.length : '';
+    lbPrev.hidden = lbItems.length < 2;
+    lbNext.hidden = lbItems.length < 2;
+  }
+  function openLightbox(group, src, caption){
+    lastFocus = document.activeElement;
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
+    lbItems = nodes.filter(function(n){
+      if(group) return n.getAttribute('data-group') === group;
+      return n.getAttribute('data-src') === src;
+    }).map(function(n){
+      return {src: n.getAttribute('data-src'), caption: n.getAttribute('data-caption') || ''};
     });
-
-    // 鼠标移动事件
-    document.addEventListener('mousemove', (e) => {
-        // 只有当鼠标按下且移动距离超过5像素时才触发拖动
-        if (!startX || !startY) return;
-        
-        if (!isDragging && Math.abs(e.clientX - startX) > 5 && Math.abs(e.clientY - startY) > 5) {
-            isDragging = true;
-            // 切换为top/left定位，支持自由拖动
-            chatContainer.style.bottom = 'auto';
-            chatContainer.style.right = 'auto';
-            chatContainer.style.left = chatContainer.offsetLeft + 'px';
-            chatContainer.style.top = chatContainer.offsetTop + 'px';
-        }
-        
-        if (isDragging) {
-            // 计算新位置
-            let newX = e.clientX - offsetX;
-            let newY = e.clientY - offsetY;
-            
-            // 边界限制：保证整个组件不会超出页面可视区域
-            const clientWidth = document.documentElement.clientWidth;
-            const clientHeight = document.documentElement.clientHeight;
-            // X轴：容器左边缘不能小于0，右边缘不能超出页面
-            newX = Math.max(0, Math.min(newX, clientWidth - containerWidth));
-            // Y轴：容器上边缘不能小于0，下边缘不能超出页面
-            newY = Math.max(0, Math.min(newY, clientHeight - containerHeight));
-            
-            // 更新容器位置
-            chatContainer.style.left = newX + 'px';
-            chatContainer.style.top = newY + 'px';
-        }
+    if(!lbItems.length){ lbItems = [{src: src, caption: caption || ''}]; }
+    lbIndex = 0;
+    for(var i = 0; i < lbItems.length; i++){ if(lbItems[i].src === src){ lbIndex = i; break; } }
+    renderLb();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLightbox(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function stepLb(dir){
+    if(lbItems.length < 2) return;
+    lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+    renderLb();
+  }
+  document.querySelectorAll('[data-lightbox]').forEach(function(node){
+    node.addEventListener('click', function(e){
+      e.preventDefault();
+      openLightbox(node.getAttribute('data-group'), node.getAttribute('data-src'), node.getAttribute('data-caption'));
     });
-
-    // 鼠标释放事件
-    document.addEventListener('mouseup', () => {
-        isDragging = false;
-        startX = null;
-        startY = null;
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('role', 'button');
+    node.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openLightbox(node.getAttribute('data-group'), node.getAttribute('data-src'), node.getAttribute('data-caption'));
+      }
     });
-    </script>
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', function(e){ e.stopPropagation(); stepLb(-1); });
+  lbNext.addEventListener('click', function(e){ e.stopPropagation(); stepLb(1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.classList.contains('lb-inner')) closeLightbox(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    else if(e.key === 'ArrowLeft') stepLb(-1);
+    else if(e.key === 'ArrowRight') stepLb(1);
+  });
+
+  /* ---------- Chat assistant ---------- */
+  var chatFab = document.getElementById('chatFab');
+  var chatPanel = document.getElementById('chatPanel');
+  var chatClose = document.getElementById('chatClose');
+  var chatBody = document.getElementById('chatBody');
+  var chatForm = document.getElementById('chatForm');
+  var chatInput = document.getElementById('chatInput');
+
+  function setChat(open){
+    chatPanel.classList.toggle('open', open);
+    chatFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open){ setTimeout(function(){ chatInput.focus(); }, 260); }
+  }
+  chatFab.addEventListener('click', function(){ setChat(!chatPanel.classList.contains('open')); });
+  chatClose.addEventListener('click', function(){ setChat(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && chatPanel.classList.contains('open')) setChat(false); });
+
+  function appendMsg(text, who){
+    var wrap = document.createElement('div');
+    wrap.className = 'msg' + (who === 'user' ? ' user' : '');
+    var ic = document.createElement('div');
+    ic.className = 'm-ic';
+    ic.innerHTML = who === 'user'
+      ? '<svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>'
+      : '<svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>';
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    wrap.appendChild(ic);
+    wrap.appendChild(bubble);
+    chatBody.appendChild(wrap);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return bubble;
+  }
+
+  function answerFor(q){
+    var s = q.toLowerCase();
+    if(/你好|您好|hi|hello|在吗/.test(s)) return '您好！我是茶小云，很高兴为您服务。您可以问我产品、包装设计、获奖成果、专利技术或联系方式。';
+    if(/包装|设计|作品|作品集/.test(s)) return '团队已完成紫翠香、紫绮香、泠锦、绛枞、醉酡等 7 大品牌的全案包装设计，涵盖品牌配色、Logo、刀版结构与礼盒/罐体/手提袋效果图，可在「设计作品」板块查看并点击放大。';
+    if(/专利|研发|技术|鱼饲料|饲料|深加工/.test(s)) return '项目已获 2 项发明专利申请受理（茶树类黄酮糖苷抑制胃癌细胞扩散、高类黄酮糖苷绿茶阻断结肠癌细胞扩散），并研发茶多酚、黄酮糖苷、茶蛋白、茶多糖 4 款稻花鱼全价料，可在「项目成果」板块查看。';
+    if(/奖|荣誉|证书|比赛|竞赛|挑战杯|创新大赛/.test(s)) return '项目《云锦黔茶——贵州云端茶产业》已获第十五届“挑战杯”贵州省大学生创业计划竞赛二等奖、贵州大学校内选拔赛二等奖，以及中国国际大学生创新大赛（2026）贵州大学校赛银奖。';
+    if(/产品|茶|买|价格|礼盒|抹茶|绿茶|红茶|鱼饲料/.test(s)) return '云锦黔茶目前展示的产品有：紫翠香（绿茶/红茶）、紫绮香（绿茶/红茶）、泠锦绿茶、绛枞红茶、一抹甜青抹茶粉，以及粒粒皆辛苦茶多酚鱼饲料，可在「产品中心」按分类筛选查看。';
+    if(/独弦|非遗|王嘉骏|团队|成员/.test(s)) return '团队成员王嘉骏参与黔茶云官网设计与开发、云锦黔茶系列包装视觉设计；同时作为负责人推进“独弦荔韵”AIGC 非遗数字化项目。详情见「项目成果 · 团队成员与创新实践」。';
+    if(/联系|合作|邮箱|电话|地址|怎么买/.test(s)) return '商务与合作请联系：service@qianchayun.com，我们位于贵州省贵阳市，期待与您携手推广干净黔茶。';
+    if(/文化|茶道|茶史|公众号|推文/.test(s)) return '在「茶文化」板块可以了解茶道文化、六大茶类冲泡技巧、贵州茶史与茶器美学，项目公众号还推出了《黔茶云首篇推送》《舌尖上的中国茶》等原创内容。';
+    if(/茶园|病虫害|绿色|监测|智慧/.test(s)) return '智慧茶园体系包含智能监测预警（AI 提前 7–10 天预警）、绿色生物防治（减少化学农药使用 80% 以上）和数字化治理指导三大模块，可在「智慧茶园」板块了解。';
+    return '这个问题我还在学习中。您可以试试问我：“有哪些产品”“包装设计作品”“获奖成果”“专利技术”或“联系方式”。';
+  }
+
+  function sendChat(text){
+    var q = (text || '').trim();
+    if(!q) return;
+    appendMsg(q, 'user');
+    chatInput.value = '';
+    setTimeout(function(){
+      appendMsg(answerFor(q), 'bot');
+    }, 420);
+  }
+  chatForm.addEventListener('submit', function(e){ e.preventDefault(); sendChat(chatInput.value); });
+  document.querySelectorAll('#chatChips button').forEach(function(b){
+    b.addEventListener('click', function(){ sendChat(b.getAttribute('data-q')); });
+  });
+
+  /* footer year */
+  var fy = document.getElementById('footYear');
+  if(fy){ fy.textContent = fy.textContent.replace('2026', String(new Date().getFullYear())); }
+})();
+</script>
 </body>
 </html>
